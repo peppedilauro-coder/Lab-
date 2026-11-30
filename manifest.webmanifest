@@ -1,5 +1,5 @@
 {
-  "name": "Magazzino kit",
+  "name": "Kit Lab",
   "short_name": "Kit Lab",
   "start_url": "./index.html",
   "scope": "./",
@@ -12,6 +12,12 @@
     {
       "src": "apple-touch-icon.png",
       "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "kit-lab-icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
