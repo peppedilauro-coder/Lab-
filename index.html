@@ -169,6 +169,7 @@ h2{color:#164d70;font-size:1.12rem;font-weight:800;margin:24px 0 10px}
 .tot{color:#087eaf;font-size:1.08rem}
 .lot{border-top:1px solid #d8edf7;padding:10px 0}
 .lot button{background:#e9f7ff;border:1px solid #b9dff0;border-radius:12px;color:#087fb8;font-weight:800;box-shadow:0 2px 5px rgba(30,110,150,.08)}
+.lot button[data-a=dael]{width:auto!important;height:auto!important;min-height:40px;padding:8px 14px;border-radius:14px!important;font-size:.85rem;white-space:nowrap;flex:none}
 .cta{position:relative;overflow:hidden;background:linear-gradient(110deg,#079bd0,#0874aa);border-radius:17px;box-shadow:0 7px 16px rgba(0,110,164,.2);letter-spacing:.01em}
 .cta:after{content:"";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20120%22%3E%3Cpath%20d%3D%22M36%208h28v12H58v30l29%2048q8%2014-9%2014H22q-17%200-9-14l29-48V20H36z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23087db8%22%20stroke-width%3D%226%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%2078q22-10%2044%200l13%2021q3%207-8%207H22q-11%200-7-8z%22%20fill%3D%22%2336b5df%22%2F%3E%3Cg%20fill%3D%22%23b9f0ff%22%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2285%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2294%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2277%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;opacity:.18;pointer-events:none}
 .ed{border:1px solid #c4e3f2;background:linear-gradient(120deg,#fff,#eff9ff);border-radius:12px;color:#155476;font-weight:700}
@@ -507,7 +508,7 @@ nav button.fab .ic{width:32px;height:32px}
 <h1 id="t">Kit Lab</h1>
 <p class="sub" id="s"></p>
 <main id="v"></main>
-<p class="sub" id="ver" style="text-align:center;margin-top:24px">Versione 1.73</p><p class="sub" style="text-align:center;margin-top:2px;font-size:12px">© 2026 Giuseppe Di Lauro · Tutti i diritti riservati</p>
+<p class="sub" id="ver" style="text-align:center;margin-top:24px">Versione 1.74</p><p class="sub" style="text-align:center;margin-top:2px;font-size:12px">© 2026 Giuseppe Di Lauro · Tutti i diritti riservati</p>
 <nav>
 <button data-v="avvisi"><i class="ni" aria-hidden="true">🔔</i><span>Avvisi</span><i class="bdg" hidden></i></button>
 <button data-v="scorte"><i class="ni" aria-hidden="true">📦</i><span>Scorte</span></button>
@@ -2371,7 +2372,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&SY.
 window.addEventListener('online',function(){if(SY.cfg&&SY.rt&&!SY.choice)syRun()});
 
 document.addEventListener('DOMContentLoaded',function(){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
-var vr=document.getElementById('ver'),V='Versione 1.73';
+var vr=document.getElementById('ver'),V='Versione 1.74';
 try{var c=localStorage.getItem(CKEY);if(c)buildCatalogo(JSON.parse(c))}catch(e){}
 fetch('catalogo_kit.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var j=parseCat(t);if(!j.length)throw new Error('file vuoto o illeggibile');buildCatalogo(j);try{localStorage.setItem(CKEY,JSON.stringify(j))}catch(e){}if(vr)vr.textContent=V+' · Catalogo: '+DATABASE_KIT.length+' kit';if(view==='nuovo'&&!LV){read();render()}}).catch(function(e){if(vr)vr.textContent=V+' · Catalogo NON aggiornato ('+(e&&e.message||e)+')'})});
 render();
