@@ -12,7 +12,7 @@ Gratuita, si apre dal browser del telefono.
 
 ## Diritti d'autore
 
-© 2026 Giuseppe Di Lauro. Tutti i diritti riservati.
+© 2026 Giuseppe Di Lauro e Valentina Moccia. Tutti i diritti riservati.
 
 Il codice, la grafica e l'icona sono protetti dal diritto d'autore. La pubblicazione del codice su questo repository non concede alcuna licenza di copia, modifica, redistribuzione o uso commerciale senza autorizzazione scritta dell'autore.
 
