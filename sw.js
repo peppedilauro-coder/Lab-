@@ -17,5 +17,6 @@ return fetch(u,ext?{mode:'no-cors'}:{}).then(function(r){if(r&&(r.ok||r.type==='
 }).then(function(){return self.skipWaiting()}).catch(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
+if(e.request.method==='POST'&&/share-target$/.test(new URL(e.request.url).pathname)){e.respondWith((async function(){try{var fd=await e.request.formData(),f=fd.getAll('bolla').filter(function(x){return x&&x.size})[0];if(f){var h=await caches.open(C);await h.put('share-in',new Response(f,{headers:{'Content-Type':f.type||'application/octet-stream','X-Name':encodeURIComponent(f.name||'bolla')}}))}}catch(x){}return Response.redirect('./index.html?share=1',303)})());return}
 if(e.request.method!=='GET'||/workers\.dev/.test(e.request.url))return;
 e.respondWith(fetch(e.request).then(function(r){if(r&&(r.ok||r.type==='opaque')){var c=r.clone();caches.open(C).then(function(h){h.put(e.request,c)})}return r}).catch(function(){return caches.match(e.request,{ignoreSearch:true})}))});
