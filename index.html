@@ -515,7 +515,7 @@ html{background:var(--bg)}body{max-width:640px!important;margin-inline:auto!impo
 <h1 id="t">Kit Lab</h1>
 <p class="sub" id="s"></p>
 <main id="v"></main>
-<p class="sub" id="ver" style="text-align:center;margin-top:24px">Versione 2.0</p><p class="sub" style="text-align:center;margin-top:2px;font-size:12px">© 2026 Giuseppe Di Lauro e Valentina Moccia · Tutti i diritti riservati</p>
+<p class="sub" id="ver" style="text-align:center;margin-top:24px">Versione 2.1</p><p class="sub" style="text-align:center;margin-top:2px;font-size:12px">© 2026 Giuseppe Di Lauro e Valentina Moccia · Tutti i diritti riservati</p>
 <nav>
 <button data-v="avvisi"><i class="ni" aria-hidden="true">🔔</i><span>Avvisi</span><i class="bdg" hidden></i></button>
 <button data-v="scorte"><i class="ni" aria-hidden="true">📦</i><span>Scorte</span></button>
@@ -1090,6 +1090,7 @@ var BACKID=null,BACKDONE=false;
 function backId(){if(BACKDONE)return Promise.resolve(BACKID);var md=navigator.mediaDevices;if(!md||!md.enumerateDevices||!md.getUserMedia)return Promise.resolve(null);
 return md.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(st){var t=st.getVideoTracks()[0],lab=(t&&t.label)||'';st.getTracks().forEach(function(x){x.stop()});if(!lab||!BADLENS.test(lab))return null;
 return md.enumerateDevices().then(function(l){var d=pickBack(l);return d&&d.deviceId&&d.label!==lab?d.deviceId:null})}).then(function(id){BACKDONE=true;BACKID=id;return id}).catch(function(){return null})}
+function frontNow(){try{var v=document.querySelector('#qr-reader video'),t=v&&v.srcObject&&v.srcObject.getVideoTracks&&v.srcObject.getVideoTracks()[0];if(!t)return false;var q=t.getSettings?t.getSettings():{};return q.facingMode==='user'||/front|anteriore|frontale/i.test(t.label||'')}catch(e){return false}}
 function openBack(w,h){return backId().then(function(id){var base={width:{ideal:w},height:{ideal:h}},md=navigator.mediaDevices,fb=function(){return md.getUserMedia({video:Object.assign({facingMode:{ideal:'environment'}},base),audio:false})};if(!id)return fb();return md.getUserMedia({video:Object.assign({deviceId:{exact:id}},base),audio:false}).catch(fb)})}
 /* ====== CASSETTA COMANDO RAPIDO (iPhone) ====== */
 var INK='inbox-code',INB={n:0,files:[],busy:false};
@@ -1467,7 +1468,7 @@ function got(t){if(LV!==me||me.done||me.mode!=='c'||!t||me.code)return;if(!gs1(t
 var cfg={fps:25,qrbox:function(vw,vh){return{width:Math.max(50,Math.floor(vw*.94)),height:Math.max(50,Math.floor(Math.min(vh*.8,vw*.62)))}},disableFlip:true,experimentalFeatures:{useBarCodeDetectorIfSupported:true}},ok=false,err=null,vc={facingMode:'environment',width:{ideal:1920},height:{ideal:1080}};
 st.textContent='Avvio della fotocamera…';
 var cid=null;try{cid=await backId()}catch(e){}
-if(cid&&LV===me){try{await sc.start(cid,Object.assign({videoConstraints:{width:{ideal:1920},height:{ideal:1080}}},cfg),got,function(){});ok=true}catch(e){err=e}}
+if(cid&&LV===me){try{await sc.start(cid,Object.assign({videoConstraints:{deviceId:{exact:cid},width:{ideal:1920},height:{ideal:1080}}},cfg),got,function(){});ok=true;if(frontNow()){try{await sc.stop()}catch(x){}ok=false}}catch(e){err=e}}
 if(!ok&&LV===me&&!/NotAllowed|Permission|Denied/i.test(String(err&&(err.name||err.message)||err))){try{await sc.start({facingMode:'environment'},Object.assign({videoConstraints:vc},cfg),got,function(){});ok=true;err=null}catch(e){err=e}}
 if(!ok&&LV===me&&!/NotAllowed|Permission|Denied/i.test(String(err&&(err.name||err.message)||err))){try{await sc.start({facingMode:'environment'},cfg,got,function(){});ok=true}catch(e){err=e}}
 if(!ok){var em=String(err&&(err.name||err.message)||err);stopLive();
@@ -1534,7 +1535,7 @@ if(s){s.style.cssText='color:var(--acc);font-weight:700';s.textContent='✔ Nume
 var cfg={fps:25,disableFlip:true,qrbox:function(vw){return{width:Math.max(50,Math.floor(vw*.92)),height:Math.max(50,Math.floor(vw*.2))}}},ok=false;
 st.style.cssText='';st.textContent='Inquadra solo il codice a barre in cima al foglio, a 10-15 cm…';
 var cid=null;try{cid=await backId()}catch(e){}
-if(cid&&LV===me){try{await sc.start(cid,Object.assign({videoConstraints:{width:{ideal:1920},height:{ideal:1080}}},cfg),got,function(){});ok=true}catch(e){}}
+if(cid&&LV===me){try{await sc.start(cid,Object.assign({videoConstraints:{deviceId:{exact:cid},width:{ideal:1920},height:{ideal:1080}}},cfg),got,function(){});ok=true;if(frontNow()){try{await sc.stop()}catch(x){}ok=false}}catch(e){}}
 if(!ok&&LV===me){try{await sc.start({facingMode:'environment'},Object.assign({videoConstraints:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}},cfg),got,function(){});ok=true}catch(e){}}
 if(!ok&&LV===me){try{await sc.start({facingMode:'environment'},cfg,got,function(){});ok=true}catch(e){}}
 if(!ok){if(LV===me){stopLive();st.textContent='Fotocamera non concessa o non disponibile: scrivi il numero a mano.'}return}
@@ -2524,7 +2525,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&SY.
 window.addEventListener('online',function(){if(SY.cfg&&SY.rt&&!SY.choice)syRun()});
 
 document.addEventListener('DOMContentLoaded',function(){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
-var vr=document.getElementById('ver'),V='Versione 2.0';
+var vr=document.getElementById('ver'),V='Versione 2.1';
 try{var c=localStorage.getItem(CKEY);if(c)buildCatalogo(JSON.parse(c))}catch(e){}
 fetch('catalogo_kit.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var j=parseCat(t);if(!j.length)throw new Error('file vuoto o illeggibile');buildCatalogo(j);try{localStorage.setItem(CKEY,JSON.stringify(j))}catch(e){}if(vr)vr.textContent=V+' · Catalogo: '+DATABASE_KIT.length+' kit';if(view==='nuovo'&&!LV){read();render()}}).catch(function(e){if(vr)vr.textContent=V+' · Catalogo NON aggiornato ('+(e&&e.message||e)+')'})});
 render();
