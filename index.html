@@ -515,7 +515,7 @@ html{background:var(--bg)}body{max-width:640px!important;margin-inline:auto!impo
 <h1 id="t">Kit Lab</h1>
 <p class="sub" id="s"></p>
 <main id="v"></main>
-<p class="sub" id="ver" style="text-align:center;margin-top:24px">Versione 2.2</p><p class="sub" style="text-align:center;margin-top:2px;font-size:12px">© 2026 Giuseppe Di Lauro e Valentina Moccia · Tutti i diritti riservati</p>
+<p class="sub" id="ver" style="text-align:center;margin-top:24px">Versione 2.3</p><p class="sub" style="text-align:center;margin-top:2px;font-size:12px">© 2026 Giuseppe Di Lauro e Valentina Moccia · Tutti i diritti riservati</p>
 <nav>
 <button data-v="avvisi"><i class="ni" aria-hidden="true">🔔</i><span>Avvisi</span><i class="bdg" hidden></i></button>
 <button data-v="scorte"><i class="ni" aria-hidden="true">📦</i><span>Scorte</span></button>
@@ -681,7 +681,7 @@ unkHtml()+'<label for="n">Nome del kit</label><input type="text" id="n" list="dn
 '<button class="cta" id="sv">Salva kit</button><button class="cta" id="rb" type="button" style="background:var(--surf);color:var(--acc);border:2px solid var(--acc)">Registra in Bolla</button><p id="st3" class="sub" style="margin-top:8px"></p>'}
 if(view==='veq')h=veqHtml();
 if(view==='esami')h=esHtml();
-if(view==='riepilogo')h=rTabs(veqBtn()+repHtml()+statHtml()+annHtml()+qualHtml()+xHtml()+daeHtml()+funHtml()+lookHtml()+exHtml()+repColHtml()+bkHtml());
+if(view==='riepilogo')h=rTabs(veqBtn()+repHtml()+statHtml()+annHtml()+qualHtml()+xHtml()+daeHtml()+funHtml()+lookHtml()+exHtml()+cxHtml()+repColHtml()+bkHtml());
 if(view==='guida')h=guideHtml();if(view==='ordini')h=ordHtml();
 if(view==='bolle')h=bolleHtml();
 if(view==='scarico')h=(LIVE_OK?'<button class="cta" id="lv2" type="button" style="margin:0 0 10px">Scansiona il kit da usare</button>':'')+'<label class="scan"><input type="file" accept="image/*" capture="environment" id="ph2">Scatta foto del codice</label><div id="rs"></div><p id="st"></p>'+undoBtn();
@@ -1677,8 +1677,8 @@ var RT='rep',RG={};
 function devOn(){try{return localStorage.getItem('kit-dev')==='1'}catch(e){return false}}
 (function(){var n=0,t0=0;document.addEventListener('click',function(e){var v=e.target&&e.target.closest&&e.target.closest('#ver');if(!v)return;var now=Date.now();if(now-t0>2500)n=0;t0=now;n++;if(n<7)return;n=0;var on=!devOn();try{localStorage.setItem('kit-dev',on?'1':'0')}catch(x){}var o=document.getElementById('extoast');if(o)o.remove();var d=document.createElement('div');d.id='extoast';d.setAttribute('role','status');d.textContent=on?'Strumenti del creatore attivati':'Strumenti del creatore nascosti';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom,0px));background:#123d60;color:#fff;border-radius:12px;padding:9px 14px;font-size:.85rem;z-index:9500;box-shadow:0 4px 14px rgba(0,0,0,.25)';document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},2200);try{render()}catch(x){}})})();
 function rTabs(all){var parts=all.split(/(?=<h2>)/),head='',pm={};parts.forEach(function(p,i){var m=p.match(/^<h2>(.*?)<\/h2>/);if(!m){head+=p;return}var t=m[1].replace(/<[^>]*>/g,'');if(/ kit scaricati$/.test(t))t='__mese';(pm[t]=pm[t]||[]).push(p)});
-var IMP=['Aspetto','Parte simpatica','Colori dei reparti','Condivisione tra telefoni','Accesso per settore','Lettura bolle con IA','Comando Rapido iPhone','Backup dei dati','Copie automatiche','Archivio dei dati vecchi','Esempi per migliorare la lettura','Associazioni GTIN apprese','Aggiorna catalogo su GitHub'],isI={};IMP.forEach(function(t){isI[t]=1});
-var rep=head,imp='';Object.keys(pm).forEach(function(t){if(!isI[t])rep+=pm[t].join('')});var GR=[['asp','Aspetto e colori',['Aspetto','Parte simpatica','Colori dei reparti']],['con','Condivisione e accessi',['Condivisione tra telefoni','Accesso per settore']],['ia','Lettura delle bolle',['Lettura bolle con IA','Comando Rapido iPhone']],['dev','Strumenti del creatore',['Esempi per migliorare la lettura']],['dat','Dati e backup',['Backup dei dati','Copie automatiche']],['avz','Avanzate',['Archivio dei dati vecchi','Associazioni GTIN apprese','Aggiorna catalogo su GitHub']]];
+var IMP=['Aspetto','Parte simpatica','Colori dei reparti','Condivisione tra telefoni','Accesso per settore','Lettura bolle con IA','Comando Rapido iPhone','Backup dei dati','Copie automatiche','Archivio dei dati vecchi','Esempi per migliorare la lettura','Catalogo esami e orientamento','Associazioni GTIN apprese','Aggiorna catalogo su GitHub'],isI={};IMP.forEach(function(t){isI[t]=1});
+var rep=head,imp='';Object.keys(pm).forEach(function(t){if(!isI[t])rep+=pm[t].join('')});var GR=[['asp','Aspetto e colori',['Aspetto','Parte simpatica','Colori dei reparti']],['con','Condivisione e accessi',['Condivisione tra telefoni','Accesso per settore']],['ia','Lettura delle bolle',['Lettura bolle con IA','Comando Rapido iPhone']],['dev','Strumenti del creatore',['Esempi per migliorare la lettura','Catalogo esami e orientamento']],['dat','Dati e backup',['Backup dei dati','Copie automatiche']],['avz','Avanzate',['Archivio dei dati vecchi','Associazioni GTIN apprese','Aggiorna catalogo su GitHub']]];
 GR.forEach(function(g){if(g[0]==='dev'&&!devOn())return;var inner='';g[2].forEach(function(t){if(pm[t])inner+=pm[t].join('')});if(!inner)return;var op=!!RG[g[0]];imp+='<button type="button" class="ed" data-a="rgrp" data-g="'+g[0]+'" aria-expanded="'+op+'" style="width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;margin:10px 0 0"><b>'+g[1]+'</b><span aria-hidden="true">'+(op?'\u25be':'\u25b8')+'</span></button>'+(op?'<div>'+inner+'</div>':'')});
 var bar='<div class="rtabs" role="tablist">'+[['rep','Report'],['imp','Impostazioni']].map(function(x){var on=RT===x[0];return'<button type="button" class="ed" role="tab" aria-selected="'+on+'" data-a="rtab" data-rt="'+x[0]+'" style="margin:0;flex:1;'+(on?'background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc);font-weight:800':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
 return bar+(RT==='imp'?imp:rep)}
@@ -2525,7 +2525,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&SY.
 window.addEventListener('online',function(){if(SY.cfg&&SY.rt&&!SY.choice)syRun()});
 
 document.addEventListener('DOMContentLoaded',function(){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
-var vr=document.getElementById('ver'),V='Versione 2.2';
+var vr=document.getElementById('ver'),V='Versione 2.3';
 try{var c=localStorage.getItem(CKEY);if(c)buildCatalogo(JSON.parse(c))}catch(e){}
 fetch('catalogo_kit.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){var j=parseCat(t);if(!j.length)throw new Error('file vuoto o illeggibile');buildCatalogo(j);try{localStorage.setItem(CKEY,JSON.stringify(j))}catch(e){}if(vr)vr.textContent=V+' · Catalogo: '+DATABASE_KIT.length+' kit';if(view==='nuovo'&&!LV){read();render()}}).catch(function(e){if(vr)vr.textContent=V+' · Catalogo NON aggiornato ('+(e&&e.message||e)+')'})});
 render();
@@ -2889,6 +2889,404 @@ function helpBtn(k){var b=document.createElement('button');b.type='button';b.cla
 function helpEnh(){var v=document.getElementById('v');if(!v)return;v.querySelectorAll('label[for="ab"],label[for^="o_a"],label[for^="b_a"]').forEach(function(l){if(!l.querySelector('.hq'))l.appendChild(helpBtn('prov'))});v.querySelectorAll('label[for="o_tipo"]').forEach(function(l){if(!l.querySelector('.hq'))l.appendChild(helpBtn('tipo'))});v.querySelectorAll('small[data-conf]').forEach(function(l){if(!l.querySelector('.hq'))l.appendChild(helpBtn('chk'))})}
 window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button.hq');if(!b)return;e.preventDefault();e.stopPropagation();var host=b.closest('label')||b.closest('small'),nx=host.nextElementSibling,k=b.dataset.hk;if(nx&&nx.classList.contains('hbox')){nx.remove();b.setAttribute('aria-expanded','false');return}var d=document.createElement('div');d.className='hbox';d.setAttribute('role','note');d.innerHTML='<b>'+HLP[k][0]+'</b><br>'+HLP[k][1];host.after(d);b.setAttribute('aria-expanded','true')},true);
 var _rH=render;render=function(){var r=_rH.apply(this,arguments);try{helpEnh()}catch(e){}return r};try{helpEnh()}catch(e){}
+
+
+/* ===== Catalogo esami e Orientamento (solo creatore) ===== */
+var CXEMO='Emocromo';var CXP=[['hb','Emoglobina',CXEMO],['rbc','Globuli rossi',CXEMO],['ht','Ematocrito',CXEMO],['mcv','MCV',CXEMO],['mch','MCH',CXEMO],['mchc','MCHC',CXEMO],['rdw','RDW',CXEMO],['gb','Globuli bianchi',CXEMO],['neu','Neutrofili',CXEMO],['lin','Linfociti',CXEMO],['mon','Monociti',CXEMO],['eos','Eosinofili',CXEMO],['bas','Basofili',CXEMO],['plt','Piastrine',CXEMO],['mpv','MPV',CXEMO],['fer','Ferritina'],['b12','Vitamina B12'],['pcr','PCR'],['alt','ALT'],['ast','AST'],['ggt','GGT'],['fa','Fosfatasi alcalina'],['bil','Bilirubina'],['tsh','TSH','Ormoni'],['ft4','FT4','Ormoni'],['ft3','FT3','Ormoni'],['cre','Creatinina'],['azo','Azotemia'],['glu','Glucosio'],['hba','HbA1c'],['col','Colesterolo totale'],['tg','Trigliceridi'],['uri','Acido urico'],['k','Potassio'],['na','Sodio'],['ca','Calcio'],['vitd','Vitamina D'],['inr','PT/INR'],['aptt','aPTT'],['ck','CK'],['trop','Troponina'],['ddi','D-dimero'],['fib','Fibrinogeno'],['lip','Amilasi/lipasi'],['ldh','LDH'],['alb','Albumina'],['mg','Magnesio'],['fos','Fosforo'],['fe','Ferro (sideremia)'],['pct','Procalcitonina'],['bnp','NT-proBNP'],['cort','Cortisolo','Ormoni'],['prl','Prolattina','Ormoni'],['fsh','FSH','Ormoni'],['lh','LH','Ormoni'],['e2','Estradiolo','Ormoni'],['testo','Testosterone','Ormoni'],['pth','PTH','Ormoni'],['ins','Insulina','Ormoni'],['psa','PSA','Marcatori tumorali'],['cea','CEA','Marcatori tumorali'],['ca125','CA 125','Marcatori tumorali'],['ca199','CA 19-9','Marcatori tumorali'],['afp','Alfa-fetoproteina','Marcatori tumorali'],['ige','IgE totali']];
+var CXN={};CXP.forEach(function(p){CXN[p[0]]=p[1]});
+/* catalogo: [nome, alias, campione, cosa misura, [a cosa serve], [da sapere], idOrientamento] */
+var CXE=[
+['Emocromo','CBC, conta cellulare','EDTA','Conta e caratteristiche di globuli rossi, globuli bianchi e piastrine.',['Valutare anemie, infezioni e alterazioni delle piastrine','Controllo generale di base'],['Campione ben miscelato: i coaguli falsano la conta'],''],
+['Emoglobina','Hb','EDTA','Proteina dei globuli rossi che trasporta l’ossigeno.',['Riconoscere e seguire le anemie'],['Fa parte dell’emocromo'],'hb'],
+['MCV','volume globulare medio','EDTA','Volume medio dei globuli rossi.',['Classificare le anemie: microcitiche, normocitiche, macrocitiche'],['Fa parte dell’emocromo'],'mcv'],
+['Globuli bianchi','GB, WBC','EDTA','Cellule di difesa dell’organismo.',['Valutare infezioni, infiammazioni e alcune malattie del sangue'],['Nel neonato i valori sono fisiologicamente più alti'],'gb'],
+['Piastrine','PLT','EDTA','Cellule che servono alla coagulazione.',['Valutare il rischio di sanguinamento o di trombosi'],['Se molto basse, ricontrollare su striscio: i grumi di piastrine da EDTA danno falsi valori bassi'],'plt'],
+['Globuli rossi','RBC, eritrociti','EDTA','Numero dei globuli rossi.',['Valutare anemie e poliglobulie'],['Fa parte dell’emocromo'],'rbc'],
+['Ematocrito','Ht','EDTA','Percentuale di sangue occupata dai globuli rossi.',['Valutare anemie, disidratazione, poliglobulia'],['Fa parte dell’emocromo'],'ht'],
+['MCH','emoglobina corpuscolare media','EDTA','Quantità media di emoglobina in ogni globulo rosso.',['Capire se i globuli rossi sono ben colorati (ipocromia)'],['Fa parte dell’emocromo'],'mch'],
+['MCHC','concentrazione emoglobinica corpuscolare media','EDTA','Concentrazione di emoglobina nei globuli rossi.',['Riconoscere ipocromia e alcune anomalie dei globuli rossi'],['Fa parte dell’emocromo','Può essere falsato da lipemia o bilirubina molto alta'],'mchc'],
+['RDW','ampiezza di distribuzione dei globuli rossi','EDTA','Variabilità di dimensione dei globuli rossi (anisocitosi).',['Orientare le anemie, anche con carenze miste'],['Fa parte dell’emocromo'],'rdw'],
+['Neutrofili','formula leucocitaria','EDTA','Globuli bianchi che difendono dalle infezioni batteriche.',['Valutare infezioni, infiammazione, effetto di farmaci'],['Un valore molto basso va segnalato subito'],'neu'],
+['Linfociti','formula leucocitaria','EDTA','Globuli bianchi della risposta immunitaria, soprattutto virale.',['Valutare infezioni virali e stato immunitario'],['Nel bambino i valori sono fisiologicamente più alti'],'lin'],
+['Monociti','formula leucocitaria','EDTA','Globuli bianchi che “ripuliscono” e presentano gli antigeni.',['Valutare infezioni croniche e fasi di recupero'],[],'mon'],
+['Eosinofili','formula leucocitaria','EDTA','Globuli bianchi legati ad allergie e parassiti.',['Valutare allergie, parassitosi, reazioni ai farmaci'],[],'eos'],
+['Basofili','formula leucocitaria','EDTA','Globuli bianchi coinvolti nelle reazioni allergiche.',['Completare la formula leucocitaria'],['Valori molto piccoli: variazioni di poco peso'],'bas'],
+['MPV','volume piastrinico medio','EDTA','Dimensione media delle piastrine.',['Orientare tra ridotta produzione e consumo di piastrine'],['Fa parte dell’emocromo','Aumenta se il campione è vecchio'],'mpv'],
+['Reticolociti','RET','EDTA','Globuli rossi giovani.',['Capire se il midollo risponde a un’anemia'],['Campione fresco'],''],
+['VES','velocità di eritrosedimentazione','Citrato (VES) o EDTA','Velocità con cui i globuli rossi sedimentano.',['Indicatore generico di infiammazione'],['Poco specifico; meno usata dove c’è la PCR'],''],
+['PT / INR','tempo di protrombina','Citrato (tappo azzurro)','Tempo di coagulazione della via estrinseca.',['Controllare la terapia con anticoagulanti orali (warfarin)','Valutare la funzione del fegato e la carenza di vitamina K'],['Provetta da riempire fino al segno: il sottoriempimento allunga il tempo'],'inr'],
+['aPTT','tempo di tromboplastina parziale attivata','Citrato (tappo azzurro)','Tempo di coagulazione della via intrinseca.',['Controllare la terapia con eparina','Cercare carenze di fattori della coagulazione'],['Contaminazione da eparina o sottoriempimento falsano il risultato'],'aptt'],
+['Fibrinogeno','','Citrato','Proteina della coagulazione.',['Valutare la coagulazione e, da solo, uno stato infiammatorio'],[],'fib'],
+['D-dimero','','Citrato','Prodotto di degradazione della fibrina.',['Escludere trombosi ed embolia quando il sospetto è basso'],['Un valore normale esclude, un valore alto da solo non conferma'],'ddi'],
+['Glucosio','glicemia','Siero (meglio provetta con inibitore della glicolisi)','Zucchero nel sangue.',['Diagnosi e controllo del diabete'],['Separare il siero entro 1 ora, altrimenti il glucosio scende'],'glu'],
+['Emoglobina glicata','HbA1c','EDTA','Media della glicemia degli ultimi 2-3 mesi.',['Monitoraggio a lungo termine del diabete'],['Può essere falsata da anemie e da alcune varianti emoglobiniche'],'hba'],
+['Creatinina','','Siero','Prodotto di scarto muscolare eliminato dai reni.',['Valutare la funzione dei reni'],['Dipende anche dalla massa muscolare'],'cre'],
+['Azotemia','urea','Siero','Prodotto di scarto delle proteine.',['Valutare la funzione dei reni e lo stato di idratazione'],[],'azo'],
+['Acido urico','uricemia','Siero','Prodotto finale del metabolismo delle purine.',['Gotta, calcoli, rischio metabolico'],[],'uri'],
+['Sodio','Na','Siero','Principale elettrolita extracellulare.',['Equilibrio idrico e dei sali'],['Valori fuori norma importanti vanno segnalati subito'],'na'],
+['Potassio','K','Siero (o plasma eparina)','Elettrolita fondamentale per cuore e muscoli.',['Controllare reni, farmaci e disturbi del ritmo'],['Emolisi e separazione tardiva lo fanno risultare falsamente alto'],'k'],
+['Calcio','Ca','Siero','Calcio totale nel sangue.',['Valutare paratiroidi, ossa e vitamina D'],['Va letto insieme all’albumina'],'ca'],
+['Magnesio','Mg','Siero','Elettrolita coinvolto in muscoli e nervi.',['Spiegare crampi, aritmie, potassio o calcio bassi'],[],'mg'],
+['Fosforo','fosfato','Siero','Fosfato inorganico.',['Valutare reni, ossa e paratiroidi'],['Emolisi e separazione tardiva lo alterano'],'fos'],
+['Colesterolo totale','','Siero','Colesterolo nel sangue.',['Valutare il rischio cardiovascolare'],['Meglio a digiuno insieme a HDL, LDL e trigliceridi'],'col'],
+['Colesterolo HDL','colesterolo buono','Siero','Colesterolo trasportato dalle HDL.',['Rischio cardiovascolare'],[],''],
+['Colesterolo LDL','colesterolo cattivo','Siero','Colesterolo trasportato dalle LDL.',['Rischio cardiovascolare e controllo delle terapie'],['Spesso calcolato, non misurato'],''],
+['Trigliceridi','','Siero','Grassi nel sangue.',['Rischio cardiovascolare e pancreatiti'],['Digiuno di 8-12 ore'],'tg'],
+['AST','GOT','Siero','Enzima di fegato, muscolo e cuore.',['Valutare danno al fegato o ai muscoli'],['Emolisi e sforzo fisico lo alzano'],'ast'],
+['ALT','GPT','Siero','Enzima prevalentemente del fegato.',['Valutare la sofferenza delle cellule epatiche'],['Più specifico per il fegato dell’AST'],'alt'],
+['GGT','gamma GT','Siero','Enzima delle vie biliari e del fegato.',['Valutare colestasi e consumo di alcol'],[],'ggt'],
+['Fosfatasi alcalina','ALP','Siero','Enzima di fegato, vie biliari e ossa.',['Valutare colestasi e malattie dell’osso'],['Nei bambini e adolescenti è fisiologicamente più alta'],'fa'],
+['Bilirubina totale e frazionata','','Siero (al riparo dalla luce)','Pigmento che deriva dai globuli rossi.',['Valutare fegato, vie biliari ed emolisi','Nel neonato, seguire l’ittero'],['Proteggere il campione dalla luce'],'bil'],
+['Proteine totali e albumina','','Siero','Principali proteine del sangue.',['Stato nutrizionale, fegato, reni'],[],'alb'],
+['LDH','','Siero','Enzima presente in molti tessuti.',['Segnale generico di danno tissutale o emolisi'],['L’emolisi del campione lo alza'],'ldh'],
+['CK','creatinchinasi','Siero','Enzima dei muscoli.',['Valutare danno muscolare'],['Lo sforzo fisico recente lo alza'],'ck'],
+['Troponina','hs-cTn','Siero o plasma','Proteina del muscolo cardiaco.',['Riconoscere il danno al cuore, come nell’infarto'],['Esito critico: segnalare subito al medico'],'trop'],
+['Amilasi e lipasi','','Siero','Enzimi del pancreas.',['Sospetta pancreatite'],[],'lip'],
+['PCR','proteina C reattiva','Siero','Proteina che sale nell’infiammazione.',['Riconoscere e seguire infiammazioni e infezioni'],['Sale e scende più rapidamente della VES'],'pcr'],
+['Ferro','sideremia','Siero','Ferro circolante.',['Valutare carenza o eccesso di ferro'],['Varia molto nella giornata: meglio al mattino'],'fe'],
+['Ferritina','','Siero','Riserve di ferro dell’organismo.',['Riconoscere la carenza di ferro, anche prima dell’anemia'],['Sale anche nelle infiammazioni'],'fer'],
+['Transferrina','','Siero','Proteina che trasporta il ferro.',['Completare lo studio del metabolismo del ferro'],[],''],
+['Vitamina B12','cobalamina','Siero','Vitamina necessaria a sangue e nervi.',['Studiare anemie macrocitiche e disturbi neurologici'],[],'b12'],
+['Folati','acido folico','Siero (al riparo dalla luce)','Vitamina del gruppo B.',['Studiare anemie macrocitiche, gravidanza'],['Sensibile alla luce'],''],
+['Vitamina D','25-OH vitamina D','Siero','Riserve di vitamina D.',['Valutare carenza, ossa e calcio'],[],'vitd'],
+['TSH','','Siero','Ormone ipofisario che regola la tiroide.',['Primo esame per la funzione tiroidea','Monitoraggio della terapia con levotiroxina'],['Spesso richiesto con FT3 e FT4'],'tsh'],
+['FT4','tiroxina libera','Siero','Ormone tiroideo libero.',['Confermare ipo/ipertiroidismo dopo il TSH'],[],'ft4'],
+['FT3','triiodotironina libera','Siero','Ormone tiroideo libero attivo.',['Valutare l’ipertiroidismo'],[],'ft3'],
+['Anticorpi anti-TPO e anti-tireoglobulina','','Siero','Autoanticorpi della tiroide.',['Riconoscere le tiroiditi autoimmuni'],[],''],
+['Beta-hCG','gravidanza','Siero','Ormone della gravidanza.',['Confermare e seguire la gravidanza'],[],''],
+['PSA','antigene prostatico','Siero','Proteina prodotta dalla prostata.',['Controllo della prostata'],['Prelevare prima di esplorazione rettale o cateterismo'],'psa'],
+['Esame urine completo','chimico-fisico e sedimento','Urine (mitto intermedio)','Analisi chimico-fisica e microscopica delle urine.',['Valutare reni, vie urinarie, diabete'],['Raccolta pulita; esaminare entro 2 ore'],''],
+['Urinocoltura','','Urine (mitto intermedio, sterile)','Ricerca di batteri nelle urine.',['Diagnosi delle infezioni urinarie'],['Raccogliere prima della terapia antibiotica'],''],
+['Sangue occulto nelle feci','SOF','Feci','Tracce di sangue non visibili.',['Screening di sanguinamenti intestinali'],[],''],
+["Antitrombina III", "", "Citrato", "Inibitore naturale della coagulazione.", ["Studiare la trombofilia", "Valutare il consumo in sepsi e CID"], ["Non misurare durante terapia con eparina senza segnalarlo"], "", "Coagulazione"],
+["Proteina C e proteina S", "", "Citrato", "Anticoagulanti naturali dipendenti dalla vitamina K.", ["Studiare la trombofilia ereditaria o acquisita"], ["Valori falsati da warfarin, gravidanza e fase acuta di trombosi"], "", "Coagulazione"],
+["Anticoagulante lupico", "LAC", "Citrato (doppia centrifugazione)", "Anticorpo che allunga i test di coagulazione in vitro.", ["Sindrome da anticorpi antifosfolipidi", "Spiegare un aPTT allungato"], ["Il plasma deve essere privo di piastrine"], "", "Coagulazione"],
+["Anticorpi anticardiolipina e anti-beta2-glicoproteina I", "", "Siero", "Autoanticorpi antifosfolipidi.", ["Sindrome da anticorpi antifosfolipidi", "Aborti ripetuti e trombosi inspiegate"], ["Da ripetere dopo almeno 12 settimane per confermare"], "", "Coagulazione"],
+["Fattore VIII", "FVIII", "Citrato", "Fattore della coagulazione.", ["Diagnosi di emofilia A", "Valutare un aPTT allungato"], ["Sale in gravidanza, infiammazione e stress"], "", "Coagulazione"],
+["Omocisteina", "", "Plasma EDTA in ghiaccio, separare subito", "Aminoacido legato a vitamine B12, B6 e folati.", ["Valutare rischio vascolare e carenze vitaminiche"], ["Va separata entro 30 minuti, altrimenti sale"], "", "Chimica clinica"],
+["Cloro e bicarbonati", "", "Siero", "Elettroliti dell’equilibrio acido-base.", ["Completare lo studio di sodio e potassio", "Valutare acidosi e alcalosi"], ["Il campione va tappato e non lasciato aperto"], "", "Chimica clinica"],
+["Osmolarità", "", "Siero e urine", "Concentrazione totale delle particelle disciolte.", ["Valutare squilibri di acqua e sodio"], [], "", "Chimica clinica"],
+["Emogasanalisi", "EGA", "Sangue arterioso in siringa eparinata", "pH, ossigeno, anidride carbonica e bicarbonati.", ["Valutare respirazione ed equilibrio acido-base"], ["Niente bolle d’aria, analisi entro pochi minuti"], "", "Chimica clinica"],
+["Lattato", "", "Fluoruro/ossalato o ghiaccio", "Prodotto del metabolismo anaerobico.", ["Riconoscere ipoperfusione e sepsi"], ["Non lasciare il laccio emostatico a lungo", " analisi rapida"], "", "Chimica clinica"],
+["Ammonio", "", "EDTA in ghiaccio", "Prodotto di scarto delle proteine.", ["Valutare encefalopatia epatica e difetti del ciclo dell’urea"], ["Analisi entro 15-20 minuti"], "", "Chimica clinica"],
+["Lipoproteina(a)", "Lp(a)", "Siero", "Lipoproteina ereditaria legata al rischio cardiovascolare.", ["Valutare il rischio vascolare di origine familiare"], ["Si misura di solito una sola volta nella vita"], "", "Chimica clinica"],
+["Apolipoproteina B", "ApoB", "Siero", "Proteina delle particelle aterogene.", ["Rischio cardiovascolare, specie con trigliceridi alti"], [], "", "Chimica clinica"],
+["Fruttosamina", "", "Siero", "Glicazione delle proteine, ultime 2-3 settimane.", ["Controllo del diabete quando l’HbA1c non è affidabile"], [], "", "Chimica clinica"],
+["Colinesterasi", "", "Siero", "Enzima prodotto dal fegato.", ["Valutare la funzione epatica", "Esposizione a pesticidi organofosforici"], [], "", "Chimica clinica"],
+["Procalcitonina", "PCT", "Siero", "Marcatore di infezione batterica sistemica.", ["Distinguere infezioni batteriche gravi da altre cause", "Guidare la terapia antibiotica"], ["Segnalare i valori molto alti subito"], "pct", "Chimica clinica"],
+["NT-proBNP / BNP", "", "EDTA o siero", "Ormone del cuore che sale nello scompenso.", ["Escludere o seguire lo scompenso cardiaco"], ["Aumenta con l’età e con l’insufficienza renale"], "bnp", "Chimica clinica"],
+["Zinco e rame", "", "Siero (provette senza metalli)", "Oligoelementi essenziali.", ["Valutare carenze, malassorbimento, malattia di Wilson"], ["Evitare provette con gel o tappi contaminanti"], "", "Chimica clinica"],
+["Ceruloplasmina", "", "Siero", "Proteina che trasporta il rame.", ["Diagnosi della malattia di Wilson"], [], "", "Chimica clinica"],
+["Metalli pesanti (piombo, mercurio, cadmio)", "", "Sangue intero in provetta per metalli", "Concentrazione di metalli tossici.", ["Valutare esposizioni professionali o ambientali"], ["Provetta specifica priva di metalli"], "", "Chimica clinica"],
+["Dosaggio dei farmaci (digossina, litio, ciclosporina, tacrolimus, vancomicina)", "TDM", "Siero o sangue intero", "Concentrazione del farmaco nel sangue.", ["Tenere la terapia nell’intervallo utile e sicuro"], ["Prelevare al minimo (prima della dose) salvo diversa indicazione"], "", "Chimica clinica"],
+["Etanolo", "", "Siero o sangue intero", "Alcol nel sangue.", ["Valutare intossicazione alcolica"], ["Disinfettare la cute senza alcol"], "", "Chimica clinica"],
+["Cortisolo", "", "Siero", "Ormone dello stress, prodotto dal surrene.", ["Valutare insufficienza o eccesso del surrene"], ["Di solito al mattino alle 8", " il ritmo cambia nell’arco della giornata"], "cort", "Ormoni"],
+["ACTH", "", "EDTA in ghiaccio, consegna immediata", "Ormone ipofisario che stimola il surrene.", ["Distinguere le cause di cortisolo alto o basso"], ["Va congelato e analizzato subito"], "", "Ormoni"],
+["Prolattina", "PRL", "Siero", "Ormone dell’allattamento.", ["Valutare irregolarità mestruali, infertilità, galattorrea"], ["A riposo da 30 minuti", " sale con stress e dopo pasto"], "prl", "Ormoni"],
+["FSH", "ormone follicolo-stimolante", "Siero", "Ormone ipofisario di ovaio e testicolo.", ["Valutare fertilità, menopausa, pubertà"], ["Nella donna in età fertile: giorni 2-5 del ciclo"], "fsh", "Ormoni"],
+["LH", "ormone luteinizzante", "Siero", "Ormone ipofisario di ovulazione e testosterone.", ["Valutare fertilità, ovaio policistico, pubertà"], ["Nella donna: giorni 2-5 del ciclo"], "lh", "Ormoni"],
+["Estradiolo", "E2", "Siero", "Principale estrogeno.", ["Valutare funzione ovarica, menopausa, fertilità"], ["Interpretare in base alla fase del ciclo"], "e2", "Ormoni"],
+["Progesterone", "", "Siero", "Ormone della seconda fase del ciclo.", ["Confermare l’ovulazione", "Seguire le prime fasi della gravidanza"], ["Per l’ovulazione: circa 7 giorni prima delle mestruazioni"], "", "Ormoni"],
+["Testosterone totale", "", "Siero", "Ormone androgeno.", ["Valutare ipogonadismo nell’uomo, irsutismo e ovaio policistico nella donna"], ["Nell’uomo prelevare al mattino"], "testo", "Ormoni"],
+["SHBG", "", "Siero", "Proteina che lega gli ormoni sessuali.", ["Interpretare il testosterone libero"], [], "", "Ormoni"],
+["DHEA-S", "", "Siero", "Androgeno del surrene.", ["Valutare iperandrogenismo di origine surrenalica"], [], "", "Ormoni"],
+["17-OH progesterone", "", "Siero", "Precursore degli ormoni del surrene.", ["Diagnosi di iperplasia surrenalica congenita"], ["Nello screening neonatale si usa un prelievo su cartoncino"], "", "Ormoni"],
+["AMH", "ormone anti-Mülleriano", "Siero", "Indicatore della riserva ovarica.", ["Valutare la riserva ovarica e l’ovaio policistico"], ["Poco influenzato dal ciclo"], "", "Ormoni"],
+["PTH", "paratormone", "EDTA (o siero)", "Ormone che regola calcio e fosforo.", ["Valutare le paratiroidi", "Interpretare calcio alto o basso"], ["Va letto insieme a calcio e vitamina D"], "pth", "Ormoni"],
+["Calcitonina", "", "Siero", "Ormone della tiroide (cellule C).", ["Sospetto carcinoma midollare della tiroide"], [], "", "Ormoni"],
+["GH e IGF-1", "ormone della crescita", "Siero", "Ormone della crescita e suo mediatore.", ["Valutare nanismo, acromegalia"], ["IGF-1 è più stabile del GH"], "", "Ormoni"],
+["Insulina e C-peptide", "", "Siero", "Insulina prodotta dal pancreas.", ["Valutare insulino-resistenza e ipoglicemie"], ["Prelevare a digiuno insieme al glucosio"], "ins", "Ormoni"],
+["Renina e aldosterone", "", "Plasma EDTA / siero", "Ormoni che regolano pressione e potassio.", ["Cercare cause secondarie di ipertensione"], ["Posizione del paziente e farmaci modificano i valori"], "", "Ormoni"],
+["Anticorpi anti-recettore TSH", "TRAb", "Siero", "Autoanticorpi del morbo di Basedow.", ["Diagnosi e controllo del Basedow"], [], "", "Ormoni"],
+["Tireoglobulina", "", "Siero", "Proteina della tiroide.", ["Seguire il tumore differenziato della tiroide dopo l’intervento"], ["Da leggere con gli anticorpi anti-tireoglobulina"], "", "Marcatori tumorali"],
+["ANA", "anticorpi antinucleo", "Siero", "Autoanticorpi contro componenti del nucleo.", ["Orientare le malattie autoimmuni (lupus, sclerodermia, ecc.)"], ["Positivi con basso titolo anche in persone sane"], "", "Immunologia e sierologia"],
+["ENA e anti-DNA", "anticorpi anti-ENA, anti-dsDNA", "Siero", "Autoanticorpi specifici.", ["Precisare le malattie autoimmuni sistemiche"], ["Si richiedono dopo ANA positivi"], "", "Immunologia e sierologia"],
+["ANCA", "", "Siero", "Anticorpi contro i neutrofili.", ["Sospetto di vasculiti"], [], "", "Immunologia e sierologia"],
+["Fattore reumatoide e anti-CCP", "FR", "Siero", "Autoanticorpi dell’artrite reumatoide.", ["Diagnosi di artrite reumatoide"], ["Gli anti-CCP sono più specifici"], "", "Immunologia e sierologia"],
+["Anti-transglutaminasi IgA", "tTG IgA", "Siero", "Anticorpi della celiachia.", ["Screening e diagnosi di celiachia"], ["Va fatto in dieta con glutine", " dosare anche IgA totali"], "", "Immunologia e sierologia"],
+["Anti-gliadina deamidata", "DGP", "Siero", "Anticorpi della celiachia.", ["Celiachia, specie nei piccoli o con IgA basse"], [], "", "Immunologia e sierologia"],
+["Immunoglobuline G, A, M", "IgG IgA IgM", "Siero", "Anticorpi circolanti.", ["Valutare immunodeficienze e gammopatie"], [], "", "Immunologia e sierologia"],
+["IgE totali", "", "Siero", "Anticorpi legati alle allergie.", ["Orientare allergie e parassitosi"], ["Valori normali non escludono un’allergia"], "ige", "Immunologia e sierologia"],
+["IgE specifiche (RAST, ImmunoCAP)", "", "Siero", "IgE verso allergeni specifici.", ["Identificare gli allergeni responsabili"], [], "", "Immunologia e sierologia"],
+["Complemento C3 e C4", "", "Siero", "Proteine del sistema immunitario.", ["Valutare lupus, glomerulonefriti, angioedema"], [], "", "Immunologia e sierologia"],
+["Elettroforesi delle sieroproteine", "", "Siero", "Separazione delle proteine del sangue.", ["Riconoscere gammopatie monoclonali e infiammazione"], ["Si completa con immunofissazione se compare un picco"], "", "Immunologia e sierologia"],
+["Elettroforesi dell’emoglobina", "", "EDTA", "Tipi di emoglobina presenti.", ["Diagnosi di talassemie ed emoglobinopatie"], ["Da interpretare con MCV, ferritina ed emocromo"], "", "Immunologia e sierologia"],
+["TAS", "ASLO, anti-streptolisina O", "Siero", "Anticorpi contro lo streptococco.", ["Seguire le complicanze dello streptococco (reumatismo)"], [], "", "Immunologia e sierologia"],
+["HIV Ag/Ab combinato", "", "Siero", "Anticorpi e antigene p24 dell’HIV.", ["Diagnosi di infezione da HIV"], ["Un positivo va confermato con test di secondo livello"], "", "Immunologia e sierologia"],
+["HBsAg, anti-HBs, anti-HBc", "epatite B", "Siero", "Marcatori dell’epatite B.", ["Diagnosi di epatite B", "Verificare l’immunità vaccinale"], ["Si interpretano insieme"], "", "Immunologia e sierologia"],
+["Anti-HCV", "epatite C", "Siero", "Anticorpi dell’epatite C.", ["Screening dell’epatite C"], ["Un positivo va confermato con HCV-RNA"], "", "Immunologia e sierologia"],
+["Epatite A IgM e IgG", "", "Siero", "Anticorpi dell’epatite A.", ["Diagnosi di epatite A recente o immunità"], [], "", "Immunologia e sierologia"],
+["Toxoplasma IgG e IgM", "", "Siero", "Anticorpi verso il Toxoplasma.", ["Verificare l’immunità in gravidanza"], ["IgM positive: confermare con avidità IgG"], "", "Immunologia e sierologia"],
+["Rosolia IgG e IgM", "", "Siero", "Anticorpi verso il virus della rosolia.", ["Verificare l’immunità, soprattutto prima della gravidanza"], [], "", "Immunologia e sierologia"],
+["Citomegalovirus IgG e IgM", "CMV", "Siero", "Anticorpi verso il CMV.", ["Valutare infezione recente o pregressa, in gravidanza e nei trapiantati"], ["Servono test di avidità per datare l’infezione"], "", "Immunologia e sierologia"],
+["Virus di Epstein-Barr (VCA, EBNA)", "EBV", "Siero", "Anticorpi verso EBV.", ["Diagnosi della mononucleosi"], [], "", "Immunologia e sierologia"],
+["Sifilide (TPHA, VDRL/RPR)", "Treponema pallidum", "Siero", "Anticorpi verso il Treponema.", ["Diagnosi di sifilide"], ["Test treponemici e non treponemici si usano insieme"], "", "Immunologia e sierologia"],
+["QuantiFERON-TB", "", "Provette dedicate (tappo specifico)", "Risposta immunitaria al batterio della tubercolosi.", ["Diagnosi di infezione tubercolare latente"], ["Provette specifiche, a temperatura ambiente, consegna rapida"], "", "Immunologia e sierologia"],
+["CEA", "", "Siero", "Antigene carcino-embrionario.", ["Seguire alcuni tumori, soprattutto del colon-retto"], ["Non si usa per lo screening", " sale nei fumatori"], "cea", "Marcatori tumorali"],
+["CA 125", "", "Siero", "Marcatore associato al tumore ovarico.", ["Seguire il tumore ovarico"], ["Sale anche con mestruazioni ed endometriosi"], "ca125", "Marcatori tumorali"],
+["CA 15-3", "", "Siero", "Marcatore associato al tumore della mammella.", ["Seguire la malattia dopo la diagnosi"], ["Non è un esame di screening"], "", "Marcatori tumorali"],
+["CA 19-9", "", "Siero", "Marcatore associato a pancreas e vie biliari.", ["Seguire i tumori del pancreas e delle vie biliari"], ["Sale anche in colestasi e pancreatiti"], "ca199", "Marcatori tumorali"],
+["Alfa-fetoproteina", "AFP", "Siero", "Proteina fetale ricomparsa in alcune malattie.", ["Seguire il tumore del fegato e alcuni tumori germinali", "Screening in gravidanza"], ["Normalmente sale in gravidanza"], "afp", "Marcatori tumorali"],
+["PSA libero e rapporto", "", "Siero", "Frazione libera del PSA.", ["Distinguere ipertrofia prostatica da tumore quando il PSA totale è borderline"], [], "", "Marcatori tumorali"],
+["Beta-2-microglobulina", "", "Siero", "Proteina delle cellule nucleate.", ["Seguire mieloma e linfomi"], ["Sale con l’insufficienza renale"], "", "Marcatori tumorali"],
+["Microalbuminuria", "", "Urine (spot o 24 ore)", "Piccole quantità di albumina nelle urine.", ["Individuare precocemente il danno renale nel diabete e nell’ipertensione"], ["Evitare sforzi e infezioni prima della raccolta"], "", "Urine e feci"],
+["Urine delle 24 ore", "proteinuria, clearance", "Urine raccolte per 24 ore", "Eliminazione di proteine, creatinina e altri soluti in un giorno.", ["Valutare la funzione renale", "Misurare le perdite di sostanze"], ["Il paziente deve raccogliere tutte le urine, tenendole al fresco"], "", "Urine e feci"],
+["Test di gravidanza urinario", "", "Urine del mattino", "Presenza di beta-hCG nelle urine.", ["Conferma rapida della gravidanza"], [], "", "Urine e feci"],
+["Calprotectina fecale", "", "Feci", "Proteina dei neutrofili nell’intestino.", ["Distinguere malattie infiammatorie intestinali da disturbi funzionali"], ["Conservare in frigorifero fino alla consegna"], "", "Urine e feci"],
+["Elastasi pancreatica fecale", "", "Feci", "Enzima del pancreas nelle feci.", ["Valutare l’insufficienza pancreatica"], [], "", "Urine e feci"],
+["Grassi fecali", "steatocrito", "Feci", "Quantità di grassi eliminati.", ["Valutare il malassorbimento"], [], "", "Urine e feci"],
+["Spermiogramma", "", "Liquido seminale (raccolta in contenitore sterile)", "Numero, motilità e forma degli spermatozoi.", ["Valutare la fertilità maschile"], ["Astinenza di 3-5 giorni (non meno di 2, non più di 7)","Raccolta per masturbazione in contenitore sterile, senza lubrificanti né preservativo normale","Raccogliere tutto l’eiaculato: segnalare se se ne è perso una parte (soprattutto il primo getto)","Consegna entro 1 ora, al caldo (vicino al corpo), annotando ora di raccolta","Segnalare febbre o infezioni nei 3 mesi precedenti, farmaci, fumo","Se alterato, ripetere dopo 2-3 mesi (ciclo di produzione ~74 giorni) con uno o due controlli"], "", "Urine e feci"],
+["Esame parassitologico delle feci", "", "Feci (3 campioni in giorni diversi)", "Ricerca di parassiti e uova.", ["Diagnosi di parassitosi intestinali"], ["Raccogliere su 3 giorni non consecutivi"], "", "Microbiologia"],
+["Antigene fecale di Helicobacter pylori", "HpSA", "Feci", "Antigene del batterio nello stomaco.", ["Diagnosi e verifica dell’eradicazione"], ["Sospendere antibiotici e inibitori di pompa prima del test"], "", "Microbiologia"],
+["Coprocoltura", "", "Feci", "Ricerca di batteri patogeni intestinali (Salmonella, Shigella, Campylobacter).", ["Diagnosi di gastroenteriti batteriche"], ["Consegna rapida o terreno di trasporto"], "", "Microbiologia"],
+["Clostridioides difficile (tossine/glutammato deidrogenasi)", "", "Feci liquide", "Ricerca del batterio e delle sue tossine.", ["Diagnosi di diarrea associata ad antibiotici"], ["Solo su feci non formate"], "", "Microbiologia"],
+["Emocolture", "", "Flaconi per aerobi e anaerobi", "Ricerca di batteri nel sangue.", ["Diagnosi di sepsi e batteriemie"], ["Prima della terapia antibiotica", " disinfezione accurata della cute", " almeno 2 set"], "", "Microbiologia"],
+["Tampone faringeo", "", "Tampone orofaringeo", "Ricerca di batteri o virus nella gola.", ["Diagnosi di faringotonsillite (streptococco)"], ["Non toccare lingua e guance"], "", "Microbiologia"],
+["Test rapido per streptococco beta-emolitico di gruppo A", "", "Tampone faringeo", "Antigene dello streptococco.", ["Decidere rapidamente se trattare una faringite"], ["Un negativo nel bambino va confermato con coltura"], "", "Microbiologia"],
+["Tampone vaginale e cervicale", "", "Tampone con terreno di trasporto", "Ricerca di batteri e lieviti.", ["Diagnosi di vaginiti e infezioni genitali"], ["Non usare lubrificanti né farmaci locali nei giorni precedenti"], "", "Microbiologia"],
+["Tampone uretrale", "", "Tampone uretrale", "Ricerca di germi che causano uretrite.", ["Diagnosi di infezioni sessualmente trasmesse"], ["Prima della minzione mattutina"], "", "Microbiologia"],
+["Chlamydia trachomatis e Neisseria gonorrhoeae (NAAT)", "", "Urine (primo getto) o tampone", "Ricerca del DNA dei due batteri.", ["Diagnosi di infezioni sessualmente trasmesse"], ["Primo getto di urine, senza urinare nelle 2 ore precedenti"], "", "Microbiologia"],
+["Spermiocoltura", "", "Liquido seminale sterile", "Ricerca di batteri nel seme.", ["Diagnosi di prostatiti e infezioni genitali maschili"], [], "", "Microbiologia"],
+["Tampone nasale per MRSA", "", "Tampone nasale", "Ricerca di Staphylococcus aureus resistente alla meticillina.", ["Screening in ospedale"], [], "", "Microbiologia"],
+["Espettorato per colorazione e coltura", "BK, Ziehl-Neelsen", "Espettorato (mattino, 3 campioni)", "Ricerca di micobatteri e di altri batteri.", ["Diagnosi di tubercolosi e polmoniti"], ["Espettorato vero, non saliva", " 3 giorni consecutivi"], "", "Microbiologia"],
+["Tampone molecolare per SARS-CoV-2 / influenza / VRS", "", "Tampone nasofaringeo", "Ricerca dell’RNA virale.", ["Diagnosi di infezioni respiratorie virali"], ["Conservare in terreno virale"], "", "Microbiologia"],
+["Test del respiro per Helicobacter pylori", "urea breath test", "Aria espirata", "Rilascio di CO2 marcata dall’urea scissa dal batterio.", ["Diagnosi e controllo dell’eradicazione"], ["Digiuno di 6 ore (acqua permessa)","Sospendere antibiotici e bismuto 4 settimane prima, inibitori di pompa 2 settimane prima","Non fumare nelle ore prima","Falso negativo possibile se i farmaci non sono stati sospesi"], "", "Microbiologia"],
+["HPV DNA test e genotipizzazione", "", "Tampone cervicale (terreno specifico)", "Ricerca del DNA dell’HPV ad alto rischio.", ["Screening del tumore della cervice"], ["Non va fatto durante il ciclo"], "", "Microbiologia"],
+["Antibiogramma", "", "Isolato batterico", "Sensibilità di un batterio agli antibiotici.", ["Scegliere l’antibiotico efficace"], ["Si esegue su un batterio già isolato"], "", "Microbiologia"],
+["Cariotipo", "", "Sangue intero con eparina di litio (coltura)", "Numero e struttura dei cromosomi.", ["Diagnosi di anomalie cromosomiche", "Aborti ripetuti e infertilità"], ["Provetta sterile, consegna rapida a temperatura ambiente"], "", "Genetica"],
+["Fattore V Leiden", "FVL, mutazione G1691A", "EDTA", "Mutazione che aumenta il rischio di trombosi.", ["Studiare la trombofilia ereditaria"], ["Va fatto una sola volta", " non dipende dalla terapia"], "", "Genetica"],
+["HCV-RNA", "carica virale epatite C, HCV PCR", "Plasma EDTA o siero", "Ricerca e quantificazione dell’RNA del virus dell’epatite C.", ["Confermare un’infezione attiva dopo anti-HCV positivo", "Monitorare la terapia antivirale", "Controllare la guarigione (risposta virologica sostenuta)"], ["Anti-HCV positivo con RNA negativo: infezione guarita o passata", "Il campione va separato e congelato entro poche ore"], "", "Immunologia e sierologia"],
+["HBV-DNA", "carica virale epatite B, HBV PCR", "Plasma EDTA o siero", "Quantificazione del DNA del virus dell’epatite B.", ["Valutare la replicazione virale in un HBsAg positivo", "Decidere e monitorare la terapia", "Epatite B occulta (HBsAg negativo, anti-HBc positivo)"], ["Si legge con HBeAg, transaminasi e HBsAg", "Esprimere in UI/mL"], "", "Immunologia e sierologia"],
+["Breath test al lattosio", "H2 breath test lattosio", "Aria espirata", "Misura idrogeno (e metano) nell’aria espirata dopo 25 g di lattosio: i batteri producono gas se il lattosio non viene digerito.", ["Diagnosi di intolleranza al lattosio (carenza di lattasi)"], ["Digiuno di 8-12 ore", "Niente antibiotici nelle 4 settimane prima, né lassativi o clisteri", "Cena del giorno prima povera di fibre, niente fumo e attività fisica durante il test", "Positivo: aumento di H2 ≥20 ppm sul basale e/o sintomi", "Misurare anche il metano evita falsi negativi nei produttori di metano"], "", "Microbiologia"],
+["Breath test al lattulosio o al glucosio (SIBO)", "SIBO, contaminazione batterica del tenue", "Aria espirata", "Dopo lattulosio o glucosio un picco precoce di idrogeno/metano indica batteri nel tenue.", ["Sospetta proliferazione batterica del tenue (gonfiore, diarrea, malassorbimento)", "Stipite da metano (IMO) con il metano"], ["Stesse preparazioni del breath test al lattosio", "Il glucosio è più specifico, il lattulosio più sensibile", "Il lattulosio può dare falsi positivi per transito rapido"], "", "Microbiologia"],
+["Breath test al fruttosio e sorbitolo", "malassorbimento del fruttosio", "Aria espirata", "Idrogeno e metano dopo un carico di fruttosio o sorbitolo.", ["Gonfiore e diarrea dopo frutta o dolcificanti", "Intestino irritabile"], ["Stesse preparazioni degli altri breath test", "Non è intolleranza ereditaria al fruttosio (quella è una malattia genetica rara e diversa)"], "", "Microbiologia"],
+["PCR per infezioni sessualmente trasmesse (pannello)", "Mycoplasma genitalium e hominis, Ureaplasma urealyticum e parvum, Trichomonas vaginalis, Gardnerella, Candida", "Urina del primo getto, tampone uretrale, vaginale o cervicale", "Ricerca del DNA dei microrganismi con PCR multiplex.", ["Uretrite, cervicite, vaginite, perdite", "Infertilità di coppia", "Controllo dopo terapia"], ["Urina: primo getto, almeno 1-2 ore dall’ultima minzione", "Niente antibiotici nelle 3-4 settimane prima", "Ureaplasma e Mycoplasma hominis sono spesso colonizzatori: contano la carica e i sintomi", "Mycoplasma genitalium: sempre da trattare e ricercare la resistenza ai macrolidi, se disponibile", "Il controllo dopo terapia va fatto dopo almeno 3-4 settimane (DNA residuo)"], "", "Microbiologia"],
+["PCR dei virus herpetici (HSV-1 e HSV-2)", "herpes genitale, HSV PCR", "Tampone della lesione, liquor (se indicato)", "Ricerca del DNA del virus dell’herpes simplex.", ["Lesioni genitali o orali dubbie", "Encefalite o meningite (sul liquor)", "Herpes in gravidanza o al parto"], ["Prelevare dalla lesione fresca (vescicola aperta)", "La sierologia dice solo del contatto passato"], "", "Microbiologia"],
+["Altre mutazioni della trombofilia (PAI-1, fattore XIII, beta-fibrinogeno)", "PAI-1 4G/5G, FXIII V34L, FGB -455 G>A, ITGA2, ITGB3", "EDTA", "Varianti genetiche associate a rischio trombotico modesto.", ["Completare lo studio della trombofilia ereditaria"], ["Valore clinico limitato: da sole non cambiano quasi mai la terapia", "Si fanno una volta nella vita", "Fattore V Leiden e protrombina G20210A sono le più importanti"], "", "Genetica"],
+["HIV-RNA", "carica virale HIV", "Plasma EDTA", "Quantificazione dell’RNA del virus HIV.", ["Conferma di infezione recente (finestra sierologica)", "Monitorare la terapia"], ["Positivo isolato: ripetere e confermare con altri test"], "", "Immunologia e sierologia"],
+["Mutazione della protrombina", "G20210A", "EDTA", "Mutazione che aumenta il rischio di trombosi.", ["Studiare la trombofilia ereditaria"], ["Una sola volta nella vita"], "", "Genetica"],
+["MTHFR (C677T e A1298C)", "", "EDTA", "Varianti di un enzima del metabolismo dei folati.", ["Studiare l’omocisteina alta"], ["L’utilità clinica da sola è oggi discussa"], "", "Genetica"],
+["Gene CFTR (fibrosi cistica)", "", "EDTA", "Mutazioni del gene della fibrosi cistica.", ["Screening del portatore, diagnosi, studio della coppia"], ["Serve consenso informato"], "", "Genetica"],
+["HLA DQ2 / DQ8", "", "EDTA", "Predisposizione genetica alla celiachia.", ["Escludere la celiachia (un risultato negativo la esclude quasi sempre)"], ["Si fa una sola volta", " si può fare anche in dieta libera"], "", "Genetica"],
+["Gene HFE (emocromatosi)", "C282Y, H63D", "EDTA", "Mutazioni dell’emocromatosi ereditaria.", ["Studiare sovraccarico di ferro con ferritina e saturazione alte"], ["Si interpreta con ferritina e saturazione"], "", "Genetica"],
+["UGT1A1 (sindrome di Gilbert)", "", "EDTA", "Variante che riduce l’eliminazione della bilirubina.", ["Confermare una bilirubina indiretta alta benigna"], [], "", "Genetica"],
+["Intolleranza al lattosio (variante LCT -13910)", "", "EDTA", "Predisposizione genetica alla persistenza della lattasi.", ["Distinguere intolleranza primaria dall’adulto"], ["Un genotipo normale non esclude cause secondarie"], "", "Genetica"],
+["Gene FMR1 (sindrome dell’X fragile)", "", "EDTA", "Espansioni di triplette del gene FMR1.", ["Ritardo cognitivo, autismo, premutazione nelle donne"], ["Serve consulenza genetica"], "", "Genetica"],
+["Test prenatale non invasivo", "NIPT", "Sangue materno in provette speciali", "DNA fetale libero nel sangue della madre.", ["Stimare il rischio di trisomie 21, 18, 13"], ["È un test di screening, non diagnostico", " dalla 10ª settimana"], "", "Genetica"],
+["Microdelezioni del cromosoma Y", "", "EDTA", "Perdite di regioni del cromosoma Y.", ["Studiare l’infertilità maschile con pochi spermatozoi"], ["Si fa dopo il cariotipo"], "", "Genetica"],
+["Esame del midollo (aspirato midollare)", "", "Aspirato in EDTA o eparina, e strisci", "Cellule del midollo osseo.", ["Diagnosi di leucemie, mielodisplasie, anemie complesse"], ["Procedura eseguita dal medico", " provette e vetrini sul posto"], "", "Ematologia"],
+["Striscio di sangue periferico", "", "Sangue EDTA fresco", "Osservazione delle cellule al microscopio.", ["Confermare anomalie dell’emocromo, riconoscere cellule immature"], ["Strisciare entro 2-3 ore dal prelievo"], "", "Ematologia"],
+["Ricerca di parassiti malarici", "", "EDTA, goccia spessa e striscio", "Ricerca dei plasmodi al microscopio.", ["Diagnosi di malaria in chi viene da zone a rischio"], ["Urgente: segnalare subito se positivo"], "", "Ematologia"],
+["Gruppo sanguigno e Rh", "", "EDTA", "Gruppo ABO e fattore Rh.", ["Trasfusioni, gravidanza"], ["Due determinazioni indipendenti per le trasfusioni"], "", "Ematologia"],
+["Test di Coombs", "", "EDTA", "Anticorpi sui globuli rossi.", ["Anemia emolitica autoimmune", "Incompatibilità materno-fetale"], [], "", "Ematologia"]
+];
+
+(function(){var C={'Ematologia':['Emocromo','Emoglobina','MCV','Globuli bianchi','Piastrine','Reticolociti','VES','Globuli rossi','Ematocrito','MCH','MCHC','RDW','Neutrofili','Linfociti','Monociti','Eosinofili','Basofili','MPV'],'Coagulazione':['PT / INR','aPTT','Fibrinogeno','D-dimero'],'Ormoni':['TSH','FT4','FT3','Beta-hCG'],'Immunologia e sierologia':['Anticorpi anti-TPO e anti-tireoglobulina'],'Marcatori tumorali':['PSA'],'Urine e feci':['Esame urine completo','Sangue occulto nelle feci'],'Microbiologia':['Urinocoltura']};
+CXE.forEach(function(e){if(e[7])return;e[7]='Chimica clinica';Object.keys(C).forEach(function(k){if(C[k].indexOf(e[0])>=0)e[7]=k})})})();
+var CXCATS=['Ematologia','Coagulazione','Chimica clinica','Ormoni','Immunologia e sierologia','Marcatori tumorali','Microbiologia','Genetica','Urine e feci'];
+/* regole: c=[[param,'u'|'d']] tutte presenti; cause: {t, f:[fasce], s:'M'|'F'|'G'} (f/s facoltativi) */
+var CXR=[
+{n:'Carenza di ferro',c:[['hb','d'],['mcv','d'],['fer','d']],cause:[
+ {t:'Perdite mestruali abbondanti',f:['adolescente','adulto'],s:'F'},
+ {t:'Perdite gastrointestinali (da escludere sempre, soprattutto se uomo o anziano)'},
+ {t:'Apporto alimentare insufficiente'},
+ {t:'Ridotto assorbimento (celiachia, gastrite atrofica, interventi gastrici)'},
+ {t:'Aumentato fabbisogno: gravidanza',s:'G'},
+ {t:'Aumentato fabbisogno: crescita',f:['bambino','adolescente']}],
+ diff:['Talassemia minor: MCV basso ma ferritina normale o alta']},
+{n:'Anemia microcitica',c:[['hb','d'],['mcv','d']],cause:[
+ {t:'Carenza di ferro (la più frequente): aggiungere la ferritina'},
+ {t:'Talassemia'},{t:'Anemia da malattia cronica (talvolta)'}],
+ diff:['Con ferritina bassa: carenza di ferro; con ferritina normale: pensare alla talassemia']},
+{n:'Anemia macrocitica',c:[['hb','d'],['mcv','u']],cause:[
+ {t:'Carenza di vitamina B12 o di folati'},{t:'Consumo cronico di alcol'},{t:'Malattie del fegato, ipotiroidismo'},
+ {t:'Farmaci (ad esempio metotrexato, alcuni antivirali)'},{t:'Sindromi mielodisplastiche',f:['anziano']}],
+ diff:['Reticolociti molto alti possono alzare il MCV (anemia emolitica)']},
+{n:'Carenza di vitamina B12',c:[['b12','d']],cause:[
+ {t:'Gastrite atrofica o anemia perniciosa'},{t:'Dieta vegana o vegetariana stretta'},
+ {t:'Farmaci: metformina, antiacidi a lungo termine'},{t:'Malassorbimento (celiachia, Crohn, interventi intestinali)'}]},
+{n:'Sofferenza delle cellule del fegato',c:[['alt','u'],['ast','u']],cause:[
+ {t:'Steatosi epatica (fegato grasso)'},{t:'Epatiti virali'},{t:'Farmaci e integratori'},{t:'Alcol'},{t:'Epatite autoimmune'}],
+ diff:['AST più alta di ALT: pensare all’alcol o a una causa muscolare/cardiaca','Controllare l’emolisi del campione (alza AST)']},
+{n:'Colestasi (vie biliari)',c:[['ggt','u'],['fa','u'],['bil','u']],cause:[
+ {t:'Calcoli o ostruzione delle vie biliari'},{t:'Malattie delle vie biliari (colangite)'},{t:'Farmaci'},{t:'Epatopatie croniche'}],
+ diff:['La fosfatasi alcalina da sola alta in bambino/adolescente è spesso fisiologica (crescita), in gravidanza di origine placentare']},
+{n:'Ipotiroidismo primitivo',c:[['tsh','u'],['ft4','d']],cause:[
+ {t:'Tiroidite di Hashimoto (autoimmune)'},{t:'Dopo tiroidectomia o radioiodio'},{t:'Carenza di iodio'},{t:'Farmaci (amiodarone, litio)'}]},
+{n:'Ipertiroidismo',c:[['tsh','d'],['ft4','u']],cause:[
+ {t:'Morbo di Basedow'},{t:'Adenoma o gozzo nodulare tossico'},{t:'Tiroiditi (fase iniziale)'},{t:'Eccesso di levotiroxina'},{t:'Eccesso di iodio (farmaci, mezzi di contrasto)'}]},
+{n:'Ipotiroidismo subclinico',c:[['tsh','u']],cause:[
+ {t:'Tiroidite di Hashimoto in fase iniziale'},{t:'Terapia sostitutiva non ancora adeguata'},{t:'Aumento transitorio dopo una malattia'}],
+ diff:['Ripetere il dosaggio con FT4 dopo qualche settimana']},
+{n:'TSH basso',c:[['tsh','d']],cause:[
+ {t:'Ipertiroidismo (confermare con FT4 e FT3)'},{t:'Primo trimestre di gravidanza (spesso fisiologico)',s:'G'},{t:'Eccesso di terapia con levotiroxina'},{t:'Malattie non tiroidee gravi'}]},
+{n:'Ridotta funzione dei reni',c:[['cre','u'],['azo','u']],cause:[
+ {t:'Disidratazione'},{t:'Malattia renale acuta o cronica (diabete, ipertensione)'},{t:'Ostruzione delle vie urinarie'},
+ {t:'Farmaci (FANS, ACE-inibitori, diuretici)'},{t:'Filtrazione ridotta con l’età',f:['anziano']}],
+ diff:['Dieta molto ricca di carne e massa muscolare elevata alzano la creatinina']},
+{n:'Glicemia e HbA1c alte',c:[['glu','u'],['hba','u']],cause:[
+ {t:'Diabete mellito (tipo 2 più frequente nell’adulto, tipo 1 in età giovanile)'},{t:'Terapia con cortisonici'},{t:'Diabete gestazionale',s:'G'}],
+ diff:['Il glucosio da solo alto può dipendere da campione non separato (valori bassi) o da stress acuto']},
+{n:'Dislipidemia mista',c:[['col','u'],['tg','u']],cause:[
+ {t:'Alimentazione e sovrappeso'},{t:'Diabete o sindrome metabolica'},{t:'Ipotiroidismo'},{t:'Alcol'},{t:'Forme familiari'}]},
+{n:'Infiammazione o infezione',c:[['gb','u'],['pcr','u']],cause:[
+ {t:'Infezione batterica'},{t:'Malattie infiammatorie croniche'},{t:'Danno tissutale (trauma, intervento)'}],
+ diff:['GB alti senza PCR: fumo, cortisonici, stress, infezioni virali iniziali','Nel neonato i globuli bianchi sono fisiologicamente più alti']},
+{n:'Piastrine basse',c:[['plt','d']],cause:[
+ {t:'Pseudopiastrinopenia da EDTA: ricontrollare su striscio o con citrato'},
+ {t:'Infezioni virali'},{t:'Farmaci (eparina e altri)'},{t:'Piastrinopenia autoimmune'},{t:'Malattie del fegato'},{t:'Carenza di B12 o folati'}]},
+{n:'Potassio alto',c:[['k','u']],cause:[
+ {t:'Emolisi o separazione tardiva del campione (controllare sempre)'},{t:'Insufficienza renale'},{t:'Farmaci (ACE-inibitori, sartani, diuretici risparmiatori di potassio)'},{t:'Acidosi'}]},
+{n:'Potassio basso',c:[['k','d']],cause:[
+ {t:'Diuretici'},{t:'Vomito o diarrea'},{t:'Iperaldosteronismo'},{t:'Magnesio basso'}]},
+{n:'Calcio alto',c:[['ca','u']],cause:[
+ {t:'Iperparatiroidismo'},{t:'Neoplasie'},{t:'Eccesso di vitamina D o calcio'},{t:'Immobilizzazione prolungata'}],
+ diff:['Valutare il calcio corretto per l’albumina']},
+{n:'Calcio basso',c:[['ca','d']],cause:[
+ {t:'Carenza di vitamina D'},{t:'Ipoparatiroidismo'},{t:'Insufficienza renale'},{t:'Albumina bassa (calcio totale falsamente basso)'},{t:'Magnesio basso'}]},
+{n:'Coagulazione allungata (PT/INR)',c:[['inr','u']],cause:[
+ {t:'Terapia con anticoagulanti orali (warfarin)'},{t:'Malattia del fegato'},{t:'Carenza di vitamina K'},{t:'Malassorbimento'}],
+ diff:['Provetta del citrato sottoriempita: falso allungamento']},
+{n:'aPTT allungato',c:[['aptt','u']],cause:[
+ {t:'Terapia con eparina (anche contaminazione da catetere)'},{t:'Carenza di fattori (emofilia, malattia di von Willebrand)'},{t:'Anticoagulante lupico'},{t:'Provetta sottoriempita'}]},
+{n:'CK alta',c:[['ck','u']],cause:[
+ {t:'Sforzo fisico recente'},{t:'Iniezioni intramuscolari, traumi'},{t:'Farmaci (statine)'},{t:'Malattie muscolari'},{t:'Danno al cuore (valutare la troponina)'}]},
+{n:'Troponina alta — esito critico',c:[['trop','u']],cause:[
+ {t:'Danno al muscolo cardiaco (infarto)'},{t:'Miocardite, embolia polmonare'},{t:'Insufficienza renale'},{t:'Sforzo estremo'}],
+ diff:['Segnalare subito al medico, non attendere la validazione di routine']},
+{n:'Ferritina alta',c:[['fer','u']],cause:[
+ {t:'Infiammazione (reagente di fase acuta)'},{t:'Malattie del fegato, alcol'},{t:'Sindrome metabolica'},{t:'Emocromatosi o sovraccarico di ferro (trasfusioni)'}]},
+{n:'Vitamina D bassa',c:[['vitd','d']],cause:[
+ {t:'Scarsa esposizione al sole'},{t:'Apporto insufficiente'},{t:'Malassorbimento, obesità'},{t:'Insufficienza renale o epatica'},{t:'Farmaci (antiepilettici)'},
+ {t:'Allattamento esclusivo senza integrazione',f:['neonato']}]},
+{n:'Bilirubina alta',c:[['bil','u']],cause:[
+ {t:'Ittero fisiologico del neonato (primi giorni); valutare anche le incompatibilità',f:['neonato']},
+ {t:'Sindrome di Gilbert (bilirubina indiretta, digiuno)',f:['adolescente','adulto','anziano']},
+ {t:'Emolisi',f:['bambino','adolescente','adulto','anziano']},
+ {t:'Malattie del fegato o delle vie biliari',f:['bambino','adolescente','adulto','anziano']}],
+ diff:['Proteggere il campione dalla luce']},
+{n:'Anemia (emoglobina bassa)',c:[['hb','d']],cause:[{t:'Perdite di sangue (ciclo abbondante, sanguinamenti gastrointestinali)'},{t:'Carenze nutrizionali: ferro, B12, folati'},{t:'Emolisi (distruzione dei globuli rossi)'},{t:'Malattie croniche o insufficienza renale'},{t:'Ridotta produzione del midollo'},{t:'Emodiluizione fisiologica in gravidanza',s:'G'}],diff:['Aggiungi MCV e ferritina per orientare il tipo di anemia']},
+{n:'Globuli rossi bassi',c:[['rbc','d']],cause:[{t:'Perdite di sangue (ciclo abbondante, sanguinamenti gastrointestinali)'},{t:'Carenze nutrizionali: ferro, B12, folati'},{t:'Emolisi (distruzione dei globuli rossi)'},{t:'Malattie croniche o insufficienza renale'},{t:'Ridotta produzione del midollo'},{t:'Emodiluizione fisiologica in gravidanza',s:'G'}]},
+{n:'Ematocrito basso',c:[['ht','d']],cause:[{t:'Perdite di sangue (ciclo abbondante, sanguinamenti gastrointestinali)'},{t:'Carenze nutrizionali: ferro, B12, folati'},{t:'Emolisi (distruzione dei globuli rossi)'},{t:'Malattie croniche o insufficienza renale'},{t:'Ridotta produzione del midollo'},{t:'Emodiluizione fisiologica in gravidanza',s:'G'}]},
+{n:'Emoglobina alta',c:[['hb','u']],cause:[{t:'Disidratazione (la falsa poliglobulia è la causa più frequente)'},{t:'Fumo'},{t:'Malattie polmonari croniche o altitudine'},{t:'Policitemia vera (da valutare se persiste)'},{t:'Uso di testosterone o eritropoietina'},{t:'Valori normalmente più alti alla nascita',f:['neonato']}]},
+{n:'Globuli rossi alti',c:[['rbc','u']],cause:[{t:'Disidratazione (la falsa poliglobulia è la causa più frequente)'},{t:'Fumo'},{t:'Malattie polmonari croniche o altitudine'},{t:'Policitemia vera (da valutare se persiste)'},{t:'Uso di testosterone o eritropoietina'},{t:'Valori normalmente più alti alla nascita',f:['neonato']}]},
+{n:'Ematocrito alto',c:[['ht','u']],cause:[{t:'Disidratazione (la falsa poliglobulia è la causa più frequente)'},{t:'Fumo'},{t:'Malattie polmonari croniche o altitudine'},{t:'Policitemia vera (da valutare se persiste)'},{t:'Uso di testosterone o eritropoietina'},{t:'Valori normalmente più alti alla nascita',f:['neonato']}]},
+{n:'MCH basso (ipocromia)',c:[['mch','d']],cause:[{t:'Carenza di ferro'},{t:'Talassemia'},{t:'Malattie croniche'}]},
+{n:'MCHC basso',c:[['mchc','d']],cause:[{t:'Carenza di ferro'},{t:'Talassemia'},{t:'Malattie croniche'}]},
+{n:'MCH alto',c:[['mch','u']],cause:[{t:'Anemie macrocitiche (B12, folati, alcol)'},{t:'Interferenze del campione: lipemia, bilirubina molto alta'}]},
+{n:'MCHC alto',c:[['mchc','u']],cause:[{t:'Interferenze del campione (lipemia, bilirubina alta, agglutinine a freddo): ripetere o controllare'},{t:'Sferocitosi ereditaria'},{t:'Disidratazione dei globuli rossi'}],diff:['Un MCHC molto alto è spesso un artefatto di misura']},
+{n:'RDW alto (anisocitosi)',c:[['rdw','u']],cause:[{t:'Carenza di ferro, anche iniziale'},{t:'Carenza di B12 o folati'},{t:'Carenze miste (microcitosi e macrocitosi insieme)'},{t:'Dopo trasfusione'},{t:'Emolisi o rigenerazione del midollo'}]},
+{n:'Globuli bianchi alti',c:[['gb','u']],cause:[{t:'Infezioni (batteriche soprattutto)'},{t:'Infiammazione, traumi, interventi'},{t:'Cortisonici, fumo, stress'},{t:'Gravidanza e travaglio',s:'G'},{t:'Valori alti nella norma alla nascita',f:['neonato']},{t:'Malattie del sangue: da valutare con striscio se molto alti o con cellule anomale'}]},
+{n:'Globuli bianchi bassi',c:[['gb','d']],cause:[{t:'Infezioni virali'},{t:'Farmaci (chemioterapici, antitiroidei, clozapina, alcuni antibiotici)'},{t:'Malattie autoimmuni'},{t:'Carenza di B12 o folati'},{t:'Ridotta produzione del midollo'}],diff:['Se molto bassi, segnalare subito']},
+{n:'Neutrofili alti',c:[['neu','u']],cause:[{t:'Infezione batterica'},{t:'Infiammazione o danno tissutale'},{t:'Cortisonici, fumo, stress'},{t:'Malattie mieloproliferative: da valutare con striscio se molto alti o con cellule immature'}]},
+{n:'Neutrofili bassi',c:[['neu','d']],cause:[{t:'Infezioni virali'},{t:'Farmaci (chemioterapici, antitiroidei, clozapina, alcuni antibiotici)'},{t:'Malattie autoimmuni'},{t:'Carenza di B12 o folati'},{t:'Ridotta produzione del midollo'}],diff:['Se molto bassi, segnalare subito']},
+{n:'Linfociti alti',c:[['lin','u']],cause:[{t:'Infezioni virali (mononucleosi, pertosse e altre)'},{t:'Valori fisiologicamente più alti nel bambino',f:['neonato','bambino']},{t:'Linfocitosi persistente: da valutare nell’adulto',f:['adulto','anziano']},{t:'Leucemia linfatica cronica (soprattutto nell’anziano)',f:['anziano']}]},
+{n:'Linfociti bassi',c:[['lin','d']],cause:[{t:'Stress acuto, cortisonici'},{t:'Infezioni virali acute'},{t:'Immunodeficienze'},{t:'Malattie autoimmuni, terapie immunosoppressive'}]},
+{n:'Monociti alti',c:[['mon','u']],cause:[{t:'Fase di recupero di un’infezione'},{t:'Infezioni croniche (ad esempio tubercolosi)'},{t:'Malattie infiammatorie croniche'},{t:'Malattie mieloproliferative (se persiste e con altre alterazioni)',f:['adulto','anziano']}]},
+{n:'Eosinofili alti',c:[['eos','u']],cause:[{t:'Allergie, asma, dermatite atopica'},{t:'Parassitosi'},{t:'Farmaci'},{t:'Malattie autoimmuni e vasculiti'}]},
+{n:'Basofili alti',c:[['bas','u']],cause:[{t:'Reazioni allergiche'},{t:'Ipotiroidismo'},{t:'Malattie mieloproliferative (se persiste e con altre alterazioni)'}]},
+{n:'Piastrine alte',c:[['plt','u']],cause:[{t:'Reattiva: infiammazione, infezioni, dopo interventi'},{t:'Carenza di ferro'},{t:'Dopo asportazione della milza'},{t:'Malattie mieloproliferative (trombocitemia essenziale)'}]},
+{n:'MPV alto',c:[['mpv','u']],cause:[{t:'Consumo o distruzione periferica delle piastrine (ad esempio piastrinopenia autoimmune)'},{t:'Macropiastrine ereditarie'},{t:'Campione conservato a lungo'}],diff:['MPV alto con piastrine basse: pensare a consumo; MPV basso: ridotta produzione']},
+{n:'MPV basso',c:[['mpv','d']],cause:[{t:'Ridotta produzione del midollo'},{t:'Farmaci o malattie midollari'},{t:'Alcune forme ereditarie'}]},
+{n:'FT3 alto',c:[['ft3','u']],cause:[{t:'Ipertiroidismo (Basedow, noduli tossici, tiroiditi)'},{t:'Eccesso di terapia con levotiroxina o liotironina'}],diff:['Valutare insieme a TSH e FT4']},
+{n:'FT3 basso',c:[['ft3','d']],cause:[{t:'Ipotiroidismo'},{t:'Malattie non tiroidee gravi o digiuno (sindrome da bassa T3)'},{t:'Alcuni farmaci (amiodarone, cortisonici)'}],diff:['Valutare insieme a TSH e FT4']},
+{n:'Sodio basso',c:[['na','d']],cause:[{t:'Diuretici'},{t:'Vomito, diarrea, perdite di liquidi'},{t:'Scompenso cardiaco, cirrosi, malattie renali (eccesso di acqua)'},{t:'Eccesso di acqua bevuta o secrezione inappropriata di ADH'},{t:'Glucosio molto alto (falsa riduzione)'}],diff:['Valori molto bassi vanno segnalati subito']},
+{n:'Sodio alto',c:[['na','u']],cause:[{t:'Disidratazione'},{t:'Diabete insipido'},{t:'Scarso apporto di acqua, soprattutto in anziani e neonati',f:['neonato','anziano']},{t:'Eccesso di sodio (flebo, alimentazione)'}],diff:['Valori molto alti vanno segnalati subito']},
+{n:'Iperparatiroidismo primario',c:[['pth','u'],['ca','u']],cause:[{t:'Adenoma o iperplasia delle paratiroidi'},{t:'Terapie con litio'}],diff:['Escludere eccesso di calcio o vitamina D e ipercalciuria familiare']},
+{n:'Iperparatiroidismo secondario',c:[['pth','u'],['ca','d']],cause:[{t:'Carenza di vitamina D'},{t:'Insufficienza renale cronica'},{t:'Scarso apporto o malassorbimento di calcio'}]},
+{n:'PTH alto',c:[['pth','u']],cause:[{t:'Iperparatiroidismo primario (con calcio alto)'},{t:'Iperparatiroidismo secondario (calcio basso o normale): vitamina D bassa, malattia renale'}],diff:['Va letto con calcio e vitamina D']},
+{n:'PTH basso',c:[['pth','d']],cause:[{t:'Ipoparatiroidismo (dopo interventi su collo e tiroide, autoimmune)'},{t:'Ipercalcemia non da paratiroidi'},{t:'Magnesio molto basso'}]},
+{n:'Insulina alta con glucosio basso',c:[['ins','u'],['glu','d']],cause:[{t:'Insulinoma'},{t:'Ipoglicemia reattiva'},{t:'Farmaci (insulina, sulfaniluree)'},{t:'Assunzione nascosta di ipoglicemizzanti'}],diff:['Utile il C-peptide per distinguere insulina esogena da endogena']},
+{n:'Insulino-resistenza',c:[['ins','u'],['glu','u']],cause:[{t:'Sovrappeso, sindrome metabolica'},{t:'Pre-diabete e diabete tipo 2'},{t:'Ovaio policistico',s:'F'},{t:'Gravidanza',s:'G'},{t:'Terapia con cortisonici'}]},
+{n:'Insulina alta',c:[['ins','u']],cause:[{t:'Insulino-resistenza'},{t:'Prelievo non a digiuno'},{t:'Obesità, sindrome metabolica'}]},
+{n:'IgE alte con eosinofili alti',c:[['ige','u'],['eos','u']],cause:[{t:'Allergie (rinite, asma, dermatite atopica)'},{t:'Parassitosi'},{t:'Aspergillosi broncopolmonare allergica'}]},
+{n:'IgE totali alte',c:[['ige','u']],cause:[{t:'Allergie e atopia'},{t:'Parassitosi'},{t:'Alcune malattie immunitarie rare'}],diff:['Valori normali non escludono un’allergia']},
+{n:'Insufficienza ovarica / menopausa',c:[['fsh','u'],['lh','u'],['e2','d']],cause:[{t:'Menopausa fisiologica',f:['adulto','anziano'],s:'F'},{t:'Insufficienza ovarica precoce (da valutare sotto i 40 anni)',f:['adolescente','adulto'],s:'F'},{t:'Dopo chemioterapia, radioterapia o interventi ovarici',s:'F'}],diff:['Va letto con il ciclo e con l’età']},
+{n:'FSH alto',c:[['fsh','u']],cause:[{t:'Menopausa o insufficienza ovarica',s:'F'},{t:'Insufficienza testicolare primitiva (anche dopo chemioterapia)',s:'M'},{t:'Pubertà precoce',f:['bambino']}]},
+{n:'FSH basso',c:[['fsh','d']],cause:[{t:'Ipogonadismo ipogonadotropo, ipopituitarismo'},{t:'Perdita di peso importante, anoressia, atletismo estremo'},{t:'Contraccettivi ormonali o gravidanza',s:'F'},{t:'Iperprolattinemia'}]},
+{n:'LH alto',c:[['lh','u']],cause:[{t:'Ovaio policistico, soprattutto con rapporto LH/FSH alto',s:'F'},{t:'Menopausa',s:'F'},{t:'Picco ovulatorio (a metà ciclo)',s:'F'},{t:'Insufficienza testicolare primitiva',s:'M'}]},
+{n:'LH basso',c:[['lh','d']],cause:[{t:'Ipogonadismo ipogonadotropo'},{t:'Iperprolattinemia'},{t:'Stress, anoressia, atletismo estremo'}]},
+{n:'Estradiolo alto',c:[['e2','u']],cause:[{t:'Fase del ciclo (ovulazione), gravidanza',s:'F'},{t:'Terapie ormonali'},{t:'Tumori ovarici o surrenalici (rari)'},{t:'Obesità, epatopatie, aromatizzazione nell’uomo',s:'M'}]},
+{n:'Estradiolo basso',c:[['e2','d']],cause:[{t:'Menopausa o insufficienza ovarica',s:'F'},{t:'Ipogonadismo ipogonadotropo'},{t:'Perdita di peso importante, anoressia'}]},
+{n:'Prolattina alta',c:[['prl','u']],cause:[{t:'Gravidanza e allattamento',s:'G'},{t:'Farmaci (antipsicotici, metoclopramide, antidepressivi)'},{t:'Prolattinoma (adenoma ipofisario)'},{t:'Ipotiroidismo'},{t:'Stress, prelievo non a riposo, macroprolattina (falso rialzo)'}],diff:['Ripetere a riposo; con valori borderline cercare la macroprolattina']},
+{n:'Testosterone alto',c:[['testo','u']],cause:[{t:'Ovaio policistico, iperplasia surrenalica, tumori androgeno-secernenti',s:'F'},{t:'Uso di anabolizzanti o terapia sostitutiva',s:'M'},{t:'Tumori testicolari o surrenalici (rari)',s:'M'}]},
+{n:'Testosterone basso',c:[['testo','d']],cause:[{t:'Ipogonadismo primitivo o ipogonadotropo',s:'M'},{t:'Obesità, diabete, sindrome metabolica',s:'M'},{t:'Farmaci (oppioidi, corticosteroidi)',s:'M'},{t:'Calo fisiologico con l’età',f:['anziano'],s:'M'},{t:'Insufficienza ovarica o surrenalica',s:'F'}],diff:['Ripetere il prelievo al mattino, a digiuno']},
+{n:'Cortisolo alto',c:[['cort','u']],cause:[{t:'Stress, malattie acute, prelievo non al mattino'},{t:'Estrogeni, contraccettivi o gravidanza (aumentano la proteina che lo lega)',s:'G'},{t:'Sindrome di Cushing (da escludere con test dedicati)'},{t:'Obesità, depressione, alcol'}]},
+{n:'Cortisolo basso',c:[['cort','d']],cause:[{t:'Insufficienza surrenalica (Addison)'},{t:'Terapia con cortisonici (sopprimono la produzione)'},{t:'Ipopituitarismo'}],diff:['Valori molto bassi con sintomi acuti: segnalare subito']},
+{n:'PSA alto',c:[['psa','u']],cause:[{t:'Ipertrofia prostatica benigna'},{t:'Prostatite'},{t:'Manipolazioni recenti (visita, eiaculazione, cateterismo, bicicletta)'},{t:'Tumore della prostata'}],diff:['Ripetere dopo qualche giorno senza manipolazioni']},
+{n:'CEA alto',c:[['cea','u']],cause:[{t:'Fumo'},{t:'Infiammazioni (colite, pancreatite, epatopatie)'},{t:'Tumori, soprattutto del colon-retto'}],diff:['Non è un esame di screening']},
+{n:'CA 125 alto',c:[['ca125','u']],cause:[{t:'Mestruazioni, endometriosi, fibromi',s:'F'},{t:'Infiammazioni di peritoneo e pleura, ascite'},{t:'Tumori ovarici'}],diff:['Poco specifico']},
+{n:'CA 19-9 alto',c:[['ca199','u']],cause:[{t:'Colestasi, pancreatite'},{t:'Malattie del fegato'},{t:'Tumori di pancreas e vie biliari'}],diff:['Falso rialzo frequente nelle ostruzioni biliari']},
+{n:'Alfa-fetoproteina alta',c:[['afp','u']],cause:[{t:'Gravidanza (normale, anche con valori molto alti)',s:'G'},{t:'Epatiti croniche, cirrosi, rigenerazione epatica'},{t:'Epatocarcinoma e alcuni tumori germinali'}]},
+{n:'D-dimero alto',c:[['ddi','u']],cause:[{t:'Trombosi venosa profonda, embolia polmonare'},{t:'Infezioni, interventi, traumi, neoplasie'},{t:'Gravidanza',s:'G'},{t:'Età avanzata',f:['anziano']}],diff:['Poco specifico: un valore normale esclude, uno alto non conferma']},
+{n:'Fibrinogeno alto',c:[['fib','u']],cause:[{t:'Infiammazione (reagente di fase acuta)'},{t:'Gravidanza',s:'G'},{t:'Fumo, obesità, diabete'}]},
+{n:'Fibrinogeno basso',c:[['fib','d']],cause:[{t:'Coagulazione intravascolare disseminata'},{t:'Malattie del fegato'},{t:'Terapia fibrinolitica'},{t:'Difetti congeniti (rari)'}],diff:['Valori molto bassi vanno segnalati subito']},
+{n:'Amilasi/lipasi alte',c:[['lip','u']],cause:[{t:'Pancreatite acuta (soprattutto lipasi molto alta)'},{t:'Calcoli biliari'},{t:'Insufficienza renale'},{t:'Alcol, farmaci'}],diff:['Valori molto alti: segnalare subito']},
+{n:'LDH alta',c:[['ldh','u']],cause:[{t:'Emolisi, anche del campione: controllare il siero'},{t:'Danno tissutale (fegato, muscolo, cuore)'},{t:'Malattie del sangue e neoplasie'}]},
+{n:'Albumina bassa',c:[['alb','d']],cause:[{t:'Malattie del fegato'},{t:'Perdite renali (sindrome nefrosica) o intestinali'},{t:'Malnutrizione'},{t:'Infiammazioni e ustioni'},{t:'Emodiluizione in gravidanza',s:'G'}]},
+{n:'Magnesio basso',c:[['mg','d']],cause:[{t:'Diuretici, inibitori di pompa protonica'},{t:'Alcol'},{t:'Diarrea cronica, malassorbimento'},{t:'Diabete'}],diff:['Può spiegare potassio e calcio bassi che non si correggono']},
+{n:'Magnesio alto',c:[['mg','u']],cause:[{t:'Insufficienza renale'},{t:'Integratori o lassativi a base di magnesio'}]},
+{n:'Fosforo alto',c:[['fos','u']],cause:[{t:'Insufficienza renale'},{t:'Ipoparatiroidismo'},{t:'Emolisi o separazione tardiva del campione'},{t:'Valori più alti nel bambino e adolescente',f:['neonato','bambino','adolescente']}]},
+{n:'Fosforo basso',c:[['fos','d']],cause:[{t:'Iperparatiroidismo'},{t:'Carenza di vitamina D'},{t:'Malnutrizione, alcolismo, rialimentazione'},{t:'Antiacidi a base di alluminio'}]},
+{n:'Ferro basso',c:[['fe','d']],cause:[{t:'Carenza di ferro'},{t:'Infiammazione (sequestro di ferro)'},{t:'Prelievo nel pomeriggio (valori più bassi)'}],diff:['Va letto con ferritina e transferrina']},
+{n:'Ferro alto',c:[['fe','u']],cause:[{t:'Integratori di ferro assunti da poco'},{t:'Emolisi'},{t:'Emocromatosi o sovraccarico di ferro'},{t:'Epatiti'}],diff:['Variabile nella giornata: ripetere a digiuno, al mattino']},
+{n:'Procalcitonina alta',c:[['pct','u']],cause:[{t:'Infezione batterica sistemica, sepsi'},{t:'Trauma grave, chirurgia maggiore'},{t:'Insufficienza renale'}],diff:['Valori molto alti: segnalare subito']},
+{n:'NT-proBNP alto',c:[['bnp','u']],cause:[{t:'Scompenso cardiaco'},{t:'Fibrillazione atriale'},{t:'Insufficienza renale'},{t:'Embolia polmonare, ipertensione polmonare'},{t:'Aumento con l’età',f:['anziano']}]},
+{n:'Acido urico alto',c:[['uri','u']],cause:[
+ {t:'Alimentazione ricca di purine, alcol'},{t:'Ridotta eliminazione renale'},{t:'Diuretici'},{t:'Gotta, sindrome metabolica'}]}
+];
+var CXS={tab:'cat',q:'',age:'adulto',sex:'M',sel:{},sq:''},CXAGE=[['neonato','Neonato'],['bambino','Bambino'],['adolescente','Adolescente'],['adulto','Adulto'],['anziano','Anziano']];
+function cxEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cxHtml(){if(!devOn())return'';return'<h2>Catalogo esami e orientamento</h2><p class="sub">Consultazione interna per il personale: cosa misura ogni esame e le possibili cause quando più esami escono alterati. Non è una diagnosi e non viene mostrato ai pazienti.</p><button type="button" class="ed" data-cx="open">Apri catalogo e orientamento</button>'}
+function cxClose(){var o=document.getElementById('cxov');if(o)o.remove();document.body.style.overflow=''}
+function cxFold(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function cxPick(L,v,cls){return'<div class="cxseg'+(cls==='age'?' cxwrap':'')+'">'+L.map(function(x){return'<button type="button" data-cx="'+cls+'" data-v="'+x[0]+'"'+(x[0]===v?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'}
+function cxCat(){var q=cxFold(CXS.q),h='<div class="cxchips"><button type="button" data-cx="cat" data-v=""'+(!CXS.cat?' class="on"':'')+'>Tutti</button>'+CXCATS.map(function(c){return'<button type="button" data-cx="cat" data-v="'+c+'"'+(CXS.cat===c?' class="on"':'')+'>'+c+'</button>'}).join('')+'</div><input id="cxq" type="search" placeholder="Cerca per nome o sigla (es. ALT, ferritina)" value="'+cxEsc(CXS.q)+'" autocomplete="off" style="width:100%">',n=0;
+CXE.forEach(function(e,i){if(CXS.cat&&e[7]!==CXS.cat)return;if(q&&cxFold(e[0]+' '+e[1]).indexOf(q)<0)return;n++;var open=CXS.open===i;h+='<div class="cxc'+(open?' op':'')+'"><button type="button" data-cx="ex" data-i="'+i+'" class="cxh"><b>'+cxEsc(e[0])+'</b><span class="cxt">'+cxEsc(e[2])+'</span><span class="cxs">'+cxEsc(e[3])+'</span></button>';
+if(open){h+='<div class="cxb"><div class="cxk">A cosa serve</div><ul>'+e[4].map(function(x){return'<li>'+cxEsc(x)+'</li>'}).join('')+'</ul>'+(e[5].length?'<div class="cxk">Da sapere</div><ul>'+e[5].map(function(x){return'<li>'+cxEsc(x)+'</li>'}).join('')+'</ul>':'')+(e[1]?'<p class="sub">Altri nomi: '+cxEsc(e[1])+'</p>':'')+(e[6]?'<button type="button" class="ed" data-cx="use" data-p="'+e[6]+'">Usa in Orientamento</button>':'')+'</div>'}h+='</div>'});
+if(!n)h+='<p class="sub">Nessun esame trovato.</p>';return h}
+function cxMatch(){var S=CXS.sel,ids=Object.keys(S).filter(function(k){return S[k]}),hit=[];CXR.forEach(function(r){if(r.c.every(function(x){return S[x[0]]===x[1]}))hit.push(r)});hit.sort(function(a,b){return b.c.length-a.c.length});
+var out=[];hit.forEach(function(r){var sub=out.some(function(o){return r.c.every(function(x){return o.c.some(function(y){return y[0]===x[0]&&y[1]===x[1]})})});if(!sub)out.push(r)});return{ids:ids,out:out}}
+function cxOk(c){if(c.f&&c.f.indexOf(CXS.age)<0)return false;if(c.s){var g=CXS.sex==='G';if(c.s==='G')return g;if(c.s==='F')return CXS.sex==='F'||g;if(c.s==='M')return CXS.sex==='M'}return true}
+function cxOri(){var A=CXS.age,fem=CXS.sex==='F'||CXS.sex==='G',canG=(A==='adolescente'||A==='adulto');if(CXS.sex==='G'&&!canG)CXS.sex='F';
+var sexL=[['M','Maschio'],['F','Femmina']].concat(canG&&fem?[['G','Gravidanza']]:[]);
+var h='<div class="cxcard"><div class="cxk" style="margin-top:0">Chi è il paziente (non viene salvato)</div>'+cxPick(CXAGE,A,'age')+cxPick(sexL,CXS.sex,'sex')+'</div><div class="cxcard">';
+var any=false;h+='<div class="cxk" style="margin-top:0">Esami usciti alterati'+(Object.keys(CXS.sel).length?' · '+Object.keys(CXS.sel).length:'')+'</div>';CXP.forEach(function(p){var v=CXS.sel[p[0]];if(!v)return;any=true;h+='<div class="cxrow"><span>'+p[1]+'</span><div class="cxseg"><button type="button" data-cx="dir" data-p="'+p[0]+'" data-v="d"'+(v==='d'?' class="on d"':'')+'>↓ basso</button><button type="button" data-cx="dir" data-p="'+p[0]+'" data-v="u"'+(v==='u'?' class="on u"':'')+'>↑ alto</button><button type="button" data-cx="del" data-p="'+p[0]+'" aria-label="Togli '+p[1]+'">✕</button></div></div>'});
+if(!any)h+='<p class="sub" style="margin:0">Nessun esame selezionato. Tocca “Aggiungi esame”.</p>';
+var nsel=Object.keys(CXS.sel).length;h+='<button type="button" class="cxaddb" data-cx="pk">＋ Aggiungi esame</button></div>';
+var m=cxMatch();
+if(m.ids.length){h+='<button type="button" class="cxgo" data-cx="go">Mostra possibili cause</button>';if(CXS.go){h+=m.out.length?m.out.map(function(r){var cs=r.cause.filter(cxOk);return'<div class="cxcard cxres"><b>'+cxEsc(r.n)+'</b><div class="cxk">Cause più comuni</div><ul>'+cs.map(function(c){return'<li>'+cxEsc(c.t)+'</li>'}).join('')+'</ul>'+(r.diff&&r.diff.length?'<div class="cxk">Da tenere presente</div><ul>'+r.diff.map(function(x){return'<li>'+cxEsc(x)+'</li>'}).join('')+'</ul>':'')+'</div>'}).join(''):'<div class="cxcard"><p class="sub" style="margin:0">Nessun quadro tra quelli scritti corrisponde a questa combinazione. Prova a togliere un esame o a cambiare la direzione.</p></div>'}}
+return h+'<div class="cxwarn">⚠ Orientamento interno per il personale, non è una diagnosi. Da valutare sempre con il medico.</div>'}
+function cxPk(){var GN=['Emocromo','Ormoni','Marcatori tumorali',''],al={};CXE.forEach(function(e){if(e[6])al[e[6]]=e[1]||''});var q=cxFold(CXS.pq||''),pc=CXS.pc||'',n=Object.keys(CXS.sel).length;
+var h='<div class="cxsh"><div class="cxgrab"></div><input id="cxpq" type="search" placeholder="Cerca un esame…" value="'+cxEsc(CXS.pq||'')+'" autocomplete="off"><div class="cxchips"><button type="button" data-cx="pc" data-v=""'+(!pc?' class="on"':'')+'>Tutti</button>'+GN.map(function(g){return'<button type="button" data-cx="pc" data-v="'+(g||'_')+'"'+(pc===(g||'_')?' class="on"':'')+'>'+(g||'Altri esami')+'</button>'}).join('')+'</div><div class="cxpl">';
+var any=false;GN.forEach(function(g){if(pc&&pc!==(g||'_'))return;var L=CXP.filter(function(p){return(p[2]||'')===g&&(!q||cxFold(p[1]+' '+(al[p[0]]||'')).indexOf(q)>=0)});if(!L.length)return;any=true;h+='<div class="cxgt">'+(g||'Altri esami')+'</div>'+L.map(function(p){var on=!!CXS.sel[p[0]];return'<button type="button" class="cxit" data-cx="tg" data-p="'+p[0]+'"><span>'+cxEsc(p[1])+(al[p[0]]?'<small>'+cxEsc(al[p[0]])+'</small>':'')+'</span><i class="cxck'+(on?' on':'')+'">'+(on?'✓':'')+'</i></button>'}).join('')});
+if(!any)h+='<p class="sub">Nessun esame trovato.</p>';
+return h+'</div><button type="button" class="cxgo cxdone" data-cx="pkx">Fatto'+(n?' · '+n+' selezionat'+(n===1?'o':'i'):'')+'</button></div>'}
+function cxDraw(){var o=document.getElementById('cxov');if(!o){o=document.createElement('div');o.id='cxov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Catalogo esami e orientamento');document.body.appendChild(o);document.body.style.overflow='hidden'}
+var sc=o.querySelector('.cxsc'),top=sc?sc.scrollTop:0,pl=o.querySelector('.cxpl'),ptop=pl?pl.scrollTop:0;
+o.innerHTML='<div class="cxtop"><button type="button" data-cx="close" class="ed">‹ Indietro</button><div class="cxseg cxtabs"><button type="button" data-cx="tab" data-v="cat"'+(CXS.tab==='cat'?' class="on"':'')+'>Catalogo</button><button type="button" data-cx="tab" data-v="ori"'+(CXS.tab==='ori'?' class="on"':'')+'>Orientamento</button></div></div><div class="cxsc">'+(CXS.tab==='cat'?cxCat():cxOri())+'</div>'+(CXS.pk&&CXS.tab==='ori'?cxPk():'');
+var s2=o.querySelector('.cxsc');if(s2)s2.scrollTop=top;var p2=o.querySelector('.cxpl');if(p2)p2.scrollTop=ptop;var pi=o.querySelector('#cxpq');if(pi)pi.addEventListener('input',function(){CXS.pq=pi.value;var p=pi.selectionStart;cxDraw();var n=document.getElementById('cxpq');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}});
+var qi=o.querySelector('#cxq');if(qi)qi.addEventListener('input',function(){CXS.q=qi.value;var p=qi.selectionStart;cxDraw();var n=document.getElementById('cxq');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}});
+var si=o.querySelector('#cxsq');if(si)si.addEventListener('input',function(){CXS.sq=si.value;var p=si.selectionStart;cxDraw();var n=document.getElementById('cxsq');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}})}
+(function(){var st=document.createElement('style');st.textContent='#cxov{position:fixed;inset:0;z-index:9000;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.cxtop{display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg)}.cxsc{flex:1;overflow:auto;padding:12px 12px calc(30px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}.cxseg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0;background:var(--surf)}.cxseg button{flex:1;border:0;background:var(--surf);color:var(--mut);padding:9px 6px;font:inherit;font-size:.9rem;min-height:40px}.cxseg button.on{background:var(--infobg);color:var(--info);font-weight:800}.cxseg button.on.u{background:var(--badbg);color:var(--bad)}.cxtabs{flex:1;margin:0}.cxc,.cxcard{background:var(--surf);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}.cxcard{padding:12px}.cxc.op{border-color:var(--acc)}.cxh{display:block;width:100%;text-align:left;border:0;background:none;padding:12px;font:inherit;color:var(--ink)}.cxt{margin-left:8px;font-size:.72rem;background:#e6edf1;color:var(--mut);border-radius:6px;padding:2px 6px;font-weight:700}.cxs{display:block;color:var(--mut);font-size:.88rem;margin-top:3px}.cxb{padding:0 12px 12px}.cxk{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:10px 0 2px}.cxb ul,.cxres ul{margin:4px 0 0 18px;padding:0}.cxb li,.cxres li{margin:3px 0}.cxrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.cxrow:first-of-type{border-top:0}.cxrow .cxseg{margin:0;}.cxadd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:42vh;overflow:auto}.cxaddb{width:100%;margin-top:10px;border:1.5px dashed var(--info);background:transparent;color:var(--info);border-radius:14px;padding:13px;font:inherit;font-weight:800}.cxsh{position:absolute;left:0;right:0;bottom:0;top:calc(62px + env(safe-area-inset-top,0px));background:var(--surf);border-radius:26px 26px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;z-index:3}.cxgrab{width:42px;height:5px;background:var(--line);border-radius:9px;margin:9px auto 6px;flex:none}.cxsh #cxpq{outline:0;box-shadow:none;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:4px 14px 8px;width:auto;flex:none}.cxsh .cxchips{padding:0 14px 8px;flex:none;margin:0}.cxpl{flex:1;overflow:auto;padding:0 14px;-webkit-overflow-scrolling:touch}#cxov .cxit{box-sizing:border-box;border-radius:0!important;box-shadow:none!important;display:flex;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 2px;font:inherit;color:inherit}.cxit span{flex:1}.cxit small{display:block;color:var(--mut);font-size:.78rem}.cxck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;text-align:center;line-height:20px;font-style:normal;font-size:.9rem;color:#fff}.cxck.on{background:var(--info);border-color:var(--info)}#cxov .cxsh .cxdone{margin:10px 14px calc(14px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);box-sizing:border-box;flex:none}.cxsh .cxgt{flex:none;width:auto;padding:12px 0 4px}.cxchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:0 0 8px;-webkit-overflow-scrolling:touch}.cxchips button{flex:0 0 auto;border:1px solid var(--line);background:var(--surf);color:var(--mut);border-radius:99px;padding:7px 12px;font:inherit;font-size:.85rem;white-space:nowrap}.cxchips button.on{background:var(--infobg);color:var(--info);font-weight:800;border-color:var(--info)}.cxgt{flex:1 0 100%;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-top:4px}.cxadd button{border:1px solid var(--line);background:var(--infobg);color:var(--info);border-radius:99px;padding:7px 11px;font:inherit;font-size:.85rem}.cxgo{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;background:var(--acc);color:var(--onacc);padding:13px;font:inherit;font-weight:800}.cxres{border-color:var(--acc)}.cxwarn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:9px 11px;font-size:.85rem;margin-top:10px}.cxrow{flex-wrap:wrap}.cxrow>span{flex:1 0 100%;font-weight:700}.cxrow .cxseg{flex:1;min-width:0}.cxseg button{white-space:nowrap}.cxseg button[data-cx=del]{flex:0 0 48px}.cxseg.cxwrap{flex-wrap:wrap}.cxseg.cxwrap button{flex:1 1 30%}#cxq,#cxsq{border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;background:var(--surf);color:var(--ink)}';document.head.appendChild(st);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cx]');if(!b)return;var a=b.dataset.cx,d=b.dataset;
+if(a==='open'){if(!devOn())return;CXS.q='';CXS.open=null;cxDraw();return}
+if(a==='close'){cxClose();return}
+if(a==='tab'){CXS.tab=d.v;CXS.pk=false;cxDraw();return}
+if(a==='pk'){CXS.pk=true;CXS.pq='';CXS.pc='';cxDraw();return}
+if(a==='pkx'){CXS.pk=false;CXS.go=false;cxDraw();return}
+if(a==='pc'){CXS.pc=d.v;cxDraw();return}
+if(a==='tg'){if(CXS.sel[d.p])delete CXS.sel[d.p];else CXS.sel[d.p]='u';CXS.go=false;cxDraw();return}
+if(a==='cat'){CXS.cat=d.v;CXS.open=null;cxDraw();return}
+if(a==='ex'){CXS.open=CXS.open===+d.i?null:+d.i;cxDraw();return}
+if(a==='use'){CXS.sel[d.p]=CXS.sel[d.p]||'u';CXS.tab='ori';CXS.go=false;cxDraw();return}
+if(a==='age'){CXS.age=d.v;CXS.go=false;cxDraw();return}
+if(a==='sex'){CXS.sex=d.v;CXS.go=false;cxDraw();return}
+if(a==='add'){CXS.sel[d.p]='u';CXS.sq='';CXS.go=false;cxDraw();return}
+if(a==='dir'){CXS.sel[d.p]=d.v;CXS.go=false;cxDraw();return}
+if(a==='del'){delete CXS.sel[d.p];CXS.go=false;cxDraw();return}
+if(a==='go'){CXS.go=true;cxDraw();return}})})();
+/* ===== fine catalogo esami ===== */
 
 </script>
 </body>
