@@ -17,7 +17,7 @@
   {"gtin":"06947145521080","ref":"130656004M","nome":"NT-proBNP (CLIA)","strumento":"MAGLUMI","tipologia":"Reagente"},
   {"gtin":"08806133006108","ref":"SMFP-99","nome":"AFIAS IGRA-TB","strumento":"AFIAS","tipologia":"Reagente"},
   {"gtin":"08426950026549","ref":"0009832700","nome":"Cleaning Agent (Clean B)","strumento":"ACL TOP 500","tipologia":"Detergente"},
-  {"gtin":"08809240102961","ref":"SDF10245Z","nome":"STI Essential Assay","strumento":"CFX96","tipologia":"Reagente"},
+  {"gtin":"08809240102961","ref":"SD10245Z","nome":"Aliplex™ STI Essential Assay","strumento":"CFX96","tipologia":"Reagente"},
   {"gtin":"08809240100417","ref":"TS7600X","nome":"Thrombosis SNP Panel Assay","strumento":"CFX96","tipologia":"Reagente"},
   {"gtin":"03573026064952","ref":"30409","nome":"VIDAS Progesterone","strumento":"VIDAS","tipologia":"Reagente"},
   {"gtin":"03573026065164","ref":"30431","nome":"VIDAS E2II","strumento":"VIDAS","tipologia":"Reagente"},
@@ -143,5 +143,5 @@
   {"gtin":"","ref":"CD3045","nome":"ENZIMATIC CLEANER","strumento":"CELL DYN 3700","tipologia":"Ragente"},
   {"gtin":"","ref":"CD3501","nome":"LYSE FOR ABBOTT CELL COUNTERS","strumento":"CELL DYN 3700","tipologia":"Reagente"},
   {"gtin":"","ref":"CD3051","nome":"RETIC.TEST 3,7ml","strumento":"CELL DYN 3700","tipologia":"Reagente"},
-  {"gtin":"08809240102961","ref":"SD10245Z","nome":"Aliplex™ STI Essential Assay","strumento":"CFX96","tipologia":"Reagente"}
+  {"gtin":"00380740020736","ref":"","nome":"Peristaltic Pump","strumento":"CELL DYN 3700","tipologia":"Ricambi strumento"}
 ]
