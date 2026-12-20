@@ -2,6 +2,7 @@
    Alla prima apertura (con rete) scarica anche le librerie esterne, così poi servono senza rete. */
 var C='kit-lab-y';
 var PRE=['./','index.html','manifest.webmanifest',
+'img/intro-1.webp','img/intro-2.webp','img/intro-3.webp','img/sfondo-simpatico.webp','img/squadra.webp',
 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js',
 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js',
 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
